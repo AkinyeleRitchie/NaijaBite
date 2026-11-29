@@ -250,6 +250,24 @@
     render();
   }
 
+  // The price and name shown on each card are the single source of truth,
+  // so you only ever edit them in one place in index.html.
+  function cardPrice(card) {
+    var p = card.querySelector('.mm-price');
+    var n = p ? parseInt(p.textContent.replace(/[^0-9]/g, ''), 10) : NaN;
+    return isFinite(n) ? n : Number(card.getAttribute('data-price'));
+  }
+  function cardName(card) {
+    var t = card.querySelector('.mm-title');
+    return t ? t.textContent.trim() : card.getAttribute('data-name');
+  }
+
+  // Use the same photo the card shows, so you only set the image path once in the card's <img>.
+  function cardImg(card) {
+    var i = card.querySelector('.mm-img img');
+    return (i && i.getAttribute('src')) || card.getAttribute('data-img');
+  }
+
   function add(card) {
     var id = card.getAttribute('data-id');
     var found = cart.filter(function (i) { return i.id === id; })[0];
@@ -258,9 +276,9 @@
     } else {
       cart.push({
         id: id,
-        name: card.getAttribute('data-name'),
-        price: Number(card.getAttribute('data-price')),
-        img: card.getAttribute('data-img'),
+        name: cardName(card),
+        price: cardPrice(card),
+        img: cardImg(card),
         emoji: card.getAttribute('data-emoji'),
         qty: 1
       });
@@ -309,5 +327,53 @@
     document.dispatchEvent(new CustomEvent('cart:checkout', { detail: { items: cart, total: totals().sum } }));
   });
 
+  // Keep saved carts in step with the menu: refresh name, price and photo from the
+  // cards on the page, and drop dishes that are no longer on the menu.
+  function syncWithMenu() {
+    var cards = {};
+    document.querySelectorAll('.mm-card').forEach(function (c) {
+      cards[c.getAttribute('data-id')] = c;
+    });
+    cart = cart.filter(function (item) {
+      var card = cards[item.id];
+      if (!card) return false;
+      item.name = cardName(card);
+      item.price = cardPrice(card);
+      item.img = cardImg(card);
+      item.emoji = card.getAttribute('data-emoji');
+      return true;
+    });
+    save();
+  }
+
+  syncWithMenu();
   render();
+})();
+
+
+/* ---------- Reservations: photos drift right as you scroll down, back left as you scroll up ---------- */
+(function () {
+  var media = document.querySelector('.rs-media');
+  if (!media || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var r = media.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var q = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
+    media.style.setProperty('--q', Math.max(-1, Math.min(1, q)).toFixed(3));
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+
+/* ---------- Footer year ---------- */
+(function () {
+  var y = document.getElementById('ft-year');
+  if (y) y.textContent = new Date().getFullYear();
 })();
