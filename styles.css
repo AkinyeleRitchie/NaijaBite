@@ -281,7 +281,7 @@ body.is-loading .site-nav { transform: translateY(-100%); }
   content: "";
   position: absolute;
   inset: 0;
-  background: url("background.jpg") center / cover no-repeat;
+  background: url("images/background.jpg") center / cover no-repeat;
   transform: scale(1.15);
   transition: transform 2s cubic-bezier(.2, .7, .2, 1) .3s;
 }
@@ -584,18 +584,18 @@ body:not(.is-loading) .hero-content > :nth-child(3) { animation-delay: .95s; }
   width: 112px;
   height: 112px;
   border-radius: 50%;
-  background: var(--nb-gold);
-  color: var(--nb-base);
+  background: var(--nb-green);
+  color: var(--nb-gold);
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
   font-weight: 800;
   font-size: 1rem;
   line-height: 1.15;
   text-align: center;
-  box-shadow: 0 14px 30px rgba(240, 168, 28, .3);
-  border: 3px solid var(--nb-base);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .45);
+  border: 0;
   transform: scale(0);
 }
-.about-badge small { font-size: .72rem; font-weight: 600; letter-spacing: .02em; opacity: .9; }
+.about-badge small { font-size: .72rem; font-weight: 600; letter-spacing: .02em; opacity: 1; }
 .is-visible .about-badge span {
   transform: none;
   animation:
