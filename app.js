@@ -120,3 +120,194 @@
 
   items.forEach(function (el) { observer.observe(el); });
 })();
+
+/* ---------- About: gentle scroll drift for the photo outline and badge ---------- */
+(function () {
+  var media = document.querySelector('.about-media');
+  if (!media || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var r = media.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var p = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
+    media.style.setProperty('--p', Math.max(-1, Math.min(1, p)).toFixed(3));
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+
+/* ---------- Cart ---------- */
+(function () {
+  var KEY = 'naijabite_cart';
+  var fab = document.getElementById('cart-toggle');
+  var drawer = document.getElementById('cart-drawer');
+  var overlay = document.getElementById('cart-overlay');
+  var closeBtn = document.getElementById('cart-close');
+  var list = document.getElementById('cart-list');
+  var emptyMsg = document.getElementById('cart-empty');
+  var countEl = document.getElementById('cart-count');
+  var subtotalEl = document.getElementById('cart-subtotal');
+  var checkoutBtn = document.getElementById('cart-checkout');
+  if (!fab || !drawer || !list) return;
+
+  var cart = [];
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY));
+    if (Array.isArray(saved)) {
+      cart = saved.filter(function (i) {
+        return i && typeof i.id === 'string' && typeof i.name === 'string' &&
+          isFinite(i.price) && isFinite(i.qty) && i.qty > 0;
+      });
+    }
+  } catch (e) { cart = []; }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {}
+  }
+  function money(n) { return '\u20A6' + Number(n).toLocaleString('en-NG'); }
+
+  function totals() {
+    var qty = 0, sum = 0;
+    cart.forEach(function (i) { qty += i.qty; sum += i.qty * i.price; });
+    return { qty: qty, sum: sum };
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function render() {
+    list.textContent = '';
+    cart.forEach(function (item) {
+      var li = el('li', 'cart-item');
+
+      var img = el('div', 'ci-img');
+      img.appendChild(el('span', null, item.emoji || '\uD83C\uDF7D\uFE0F'));
+      if (item.img) {
+        var pic = document.createElement('img');
+        pic.src = item.img;
+        pic.alt = '';
+        pic.addEventListener('error', function () { pic.remove(); });
+        img.appendChild(pic);
+      }
+
+      var info = el('div', 'ci-info');
+      info.appendChild(el('div', 'ci-name', item.name));
+      info.appendChild(el('div', 'ci-price', money(item.price * item.qty)));
+
+      var qty = el('div', 'ci-qty');
+      var minus = el('button', null, '\u2212');
+      minus.type = 'button';
+      minus.setAttribute('aria-label', 'Remove one ' + item.name);
+      minus.addEventListener('click', function () { change(item.id, -1); });
+      var plus = el('button', null, '+');
+      plus.type = 'button';
+      plus.setAttribute('aria-label', 'Add one ' + item.name);
+      plus.addEventListener('click', function () { change(item.id, 1); });
+      qty.appendChild(minus);
+      qty.appendChild(el('span', null, String(item.qty)));
+      qty.appendChild(plus);
+      info.appendChild(qty);
+
+      var rm = el('button', 'ci-remove', 'Remove');
+      rm.type = 'button';
+      rm.setAttribute('aria-label', 'Remove ' + item.name + ' from cart');
+      rm.addEventListener('click', function () { change(item.id, -item.qty); });
+
+      li.appendChild(img);
+      li.appendChild(info);
+      li.appendChild(rm);
+      list.appendChild(li);
+    });
+
+    var t = totals();
+    countEl.textContent = t.qty > 99 ? '99+' : String(t.qty);
+    countEl.classList.toggle('has-items', t.qty > 0);
+    fab.setAttribute('aria-label', 'Open cart, ' + t.qty + (t.qty === 1 ? ' item' : ' items'));
+    subtotalEl.textContent = money(t.sum);
+    emptyMsg.hidden = cart.length > 0;
+    checkoutBtn.disabled = cart.length === 0;
+  }
+
+  function change(id, delta) {
+    for (var i = 0; i < cart.length; i++) {
+      if (cart[i].id === id) {
+        cart[i].qty += delta;
+        if (cart[i].qty <= 0) cart.splice(i, 1);
+        break;
+      }
+    }
+    save();
+    render();
+  }
+
+  function add(card) {
+    var id = card.getAttribute('data-id');
+    var found = cart.filter(function (i) { return i.id === id; })[0];
+    if (found) {
+      found.qty += 1;
+    } else {
+      cart.push({
+        id: id,
+        name: card.getAttribute('data-name'),
+        price: Number(card.getAttribute('data-price')),
+        img: card.getAttribute('data-img'),
+        emoji: card.getAttribute('data-emoji'),
+        qty: 1
+      });
+    }
+    save();
+    render();
+    fab.classList.remove('is-bump');
+    void fab.offsetWidth; // restart the animation
+    fab.classList.add('is-bump');
+  }
+
+  document.querySelectorAll('.mm-add').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.mm-card');
+      if (!card) return;
+      add(card);
+      btn.textContent = 'Added \u2713';
+      btn.classList.add('is-added');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () {
+        btn.textContent = 'Add to cart';
+        btn.classList.remove('is-added');
+      }, 1200);
+    });
+  });
+
+  function setOpen(open) {
+    drawer.classList.toggle('is-open', open);
+    overlay.classList.toggle('is-open', open);
+    drawer.inert = !open;
+    document.body.classList.toggle('cart-open', open);
+    fab.setAttribute('aria-expanded', open);
+    if (open) closeBtn.focus(); else fab.focus({ preventScroll: true });
+  }
+  function isOpen() { return drawer.classList.contains('is-open'); }
+
+  fab.addEventListener('click', function () { setOpen(!isOpen()); });
+  closeBtn.addEventListener('click', function () { setOpen(false); });
+  overlay.addEventListener('click', function () { setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) setOpen(false);
+  });
+
+  // Hook for your real checkout: listen for this event and send cart items wherever you take orders.
+  checkoutBtn.addEventListener('click', function () {
+    document.dispatchEvent(new CustomEvent('cart:checkout', { detail: { items: cart, total: totals().sum } }));
+  });
+
+  render();
+})();

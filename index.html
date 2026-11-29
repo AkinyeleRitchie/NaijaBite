@@ -47,6 +47,14 @@
       }
     </style>
   </noscript>
+  <noscript>
+    <style>
+      .rv { opacity: 1; }
+      .about-img-frame img { clip-path: none; transform: none; }
+      .about-img-frame::after { opacity: 1; }
+      .cart-fab, .cart-overlay, .cart-drawer { display: none; }
+    </style>
+  </noscript>
 </head>
 
 <body class="is-loading">
@@ -127,32 +135,122 @@
   <section class="about-teaser" id="about">
     <div class="about-container reveal-on-scroll">
       <div class="about-text">
-        <span class="about-eyebrow">Our Heritage</span>
-        <h2>From Mama’s Firewood Kitchen to Your Table.</h2>
-        <p>
-          Every great Nigerian meal starts with patience—the slow sizzle of blended ata rodo, 
-          the unmistakable aroma of smoky firewood jollof rising on a Sunday afternoon, and the 
-          warmth of a table where nobody leaves hungry. NaijaBite was born from a simple promise: 
+        <span class="about-eyebrow rv" style="--d:0">Our Heritage</span>
+        <h2 class="rv" style="--d:1">From Mama’s Firewood Kitchen to Your Table.</h2>
+        <p class="rv" style="--d:2">
+          Every great Nigerian meal starts with patience—the slow sizzle of blended ata rodo,
+          the unmistakable aroma of smoky firewood jollof rising on a Sunday afternoon, and the
+          warmth of a table where nobody leaves hungry. NaijaBite was born from a simple promise:
           to bring the soul of our childhood kitchens into a modern space, plated with love.
         </p>
-        <a class="story-btn" href="#about">
-          <span>Read Our Full Story</span>
-          <span class="story-btn-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </span>
-        </a>
+        <div class="rv" style="--d:3">
+          <a class="story-btn" href="#about">
+            <span>Read Our Full Story</span>
+            <span class="story-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+        </div>
       </div>
 
-      <div class="about-media">
+      <div class="about-media rv" style="--d:1">
         <div class="about-img-frame">
-          <!-- Replace with a high-res photo of your signature dish or kitchen -->
-          <img src="woman.png" alt="Woman holding food" loading="lazy">
+          <img src="woman.png" alt="Woman holding a plate of jollof rice, chicken and plantain" loading="lazy">
+          <div class="about-badge" aria-hidden="true"><span><small>Cooked</small>with love</span></div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Best Sellers (mini menu) -->
+  <section class="mini-menu" id="menu" aria-labelledby="mm-title">
+    <div class="mm-inner">
+      <div class="mm-head reveal-on-scroll">
+        <span class="about-eyebrow rv" style="--d:0">Best Sellers</span>
+        <h2 class="rv" id="mm-title" style="--d:1">Our most-ordered combos</h2>
+        <p class="rv" style="--d:2">Six plates our guests keep coming back for. Add them to your cart and we’ll have them ready.</p>
+      </div>
+
+      <div class="mm-grid">
+        <!-- Replace each image path with your own photo. Edit name, price (in naira, numbers only) and id as needed. -->
+        <article class="mm-card rv reveal-on-scroll" style="--d:0" data-id="jollof-chicken" data-name="Smoky Jollof &amp; Chicken" data-price="5500" data-img="meals/jollof-chicken.jpg" data-emoji="🍛">
+          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍛</span><img src="meals/jollof-chicken.jpg" alt="Smoky jollof rice with chicken" loading="lazy" onerror="this.remove()"></div>
+          <div class="mm-body">
+            <h3 class="mm-title">Smoky Jollof &amp; Chicken</h3>
+            <div class="mm-foot"><span class="mm-price">₦5,500</span><button class="mm-add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="mm-card rv reveal-on-scroll" style="--d:1" data-id="suya-platter" data-name="Peppered Suya Platter" data-price="6000" data-img="meals/suya-platter.jpg" data-emoji="🍢">
+          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍢</span><img src="meals/suya-platter.jpg" alt="Peppered suya platter" loading="lazy" onerror="this.remove()"></div>
+          <div class="mm-body">
+            <h3 class="mm-title">Peppered Suya Platter</h3>
+            <div class="mm-foot"><span class="mm-price">₦6,000</span><button class="mm-add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="mm-card rv reveal-on-scroll" style="--d:2" data-id="fried-rice-turkey" data-name="Fried Rice &amp; Turkey" data-price="6500" data-img="meals/fried-rice-turkey.jpg" data-emoji="🍗">
+          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍗</span><img src="meals/fried-rice-turkey.jpg" alt="Fried rice with turkey" loading="lazy" onerror="this.remove()"></div>
+          <div class="mm-body">
+            <h3 class="mm-title">Fried Rice &amp; Turkey</h3>
+            <div class="mm-foot"><span class="mm-price">₦6,500</span><button class="mm-add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="mm-card rv reveal-on-scroll" style="--d:0" data-id="egusi-pounded-yam" data-name="Egusi &amp; Pounded Yam" data-price="7000" data-img="meals/egusi-pounded-yam.jpg" data-emoji="🥘">
+          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🥘</span><img src="meals/egusi-pounded-yam.jpg" alt="Egusi soup with pounded yam" loading="lazy" onerror="this.remove()"></div>
+          <div class="mm-body">
+            <h3 class="mm-title">Egusi &amp; Pounded Yam</h3>
+            <div class="mm-foot"><span class="mm-price">₦7,000</span><button class="mm-add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="mm-card rv reveal-on-scroll" style="--d:1" data-id="gizzard-dodo" data-name="Peppered Gizzard &amp; Dodo" data-price="4500" data-img="meals/gizzard-dodo.jpg" data-emoji="🍌">
+          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍌</span><img src="meals/gizzard-dodo.jpg" alt="Peppered gizzard with fried plantain" loading="lazy" onerror="this.remove()"></div>
+          <div class="mm-body">
+            <h3 class="mm-title">Peppered Gizzard &amp; Dodo</h3>
+            <div class="mm-foot"><span class="mm-price">₦4,500</span><button class="mm-add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="mm-card rv reveal-on-scroll" style="--d:2" data-id="amala-ewedu" data-name="Amala, Ewedu &amp; Gbegiri" data-price="5000" data-img="meals/amala-ewedu.jpg" data-emoji="🍲">
+          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍲</span><img src="meals/amala-ewedu.jpg" alt="Amala with ewedu and gbegiri" loading="lazy" onerror="this.remove()"></div>
+          <div class="mm-body">
+            <h3 class="mm-title">Amala, Ewedu &amp; Gbegiri</h3>
+            <div class="mm-foot"><span class="mm-price">₦5,000</span><button class="mm-add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart: floating button + slide-in panel -->
+  <button class="cart-fab" id="cart-toggle" type="button" aria-label="Open cart" aria-expanded="false" aria-controls="cart-drawer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" />
+      <path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6" />
+    </svg>
+    <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+  </button>
+
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" inert>
+    <header class="cart-head">
+      <h2 id="cart-title">Your cart</h2>
+      <button class="cart-close" id="cart-close" type="button" aria-label="Close cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </header>
+    <p class="cart-empty" id="cart-empty">Your cart is empty. Add a combo from the menu to get started.</p>
+    <ul class="cart-list" id="cart-list"></ul>
+    <footer class="cart-foot">
+      <div class="cart-total"><span>Subtotal</span><strong id="cart-subtotal">₦0</strong></div>
+      <button class="cart-checkout" id="cart-checkout" type="button" disabled>Checkout</button>
+    </footer>
+  </aside>
 
   <script src="app.js"></script>
 </body>
