@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NaijaBite - Modern Nigerian &amp; Afro-Fusion Kitchen</title>
+
+  <link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+  <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- If JavaScript is off, skip the preloader and show the page -->
+  <noscript>
+    <style>
+      #preloader {
+        display: none;
+      }
+
+      body.is-loading {
+        overflow: auto;
+      }
+
+      body.is-loading> :not(#preloader) {
+        visibility: visible;
+      }
+
+      body.is-loading .site-nav {
+        transform: none;
+      }
+
+      .hero::before {
+        transform: none;
+      }
+
+      .hero-content>* {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </noscript>
+</head>
+
+<body class="is-loading">
+
+  <div id="preloader" role="status" aria-live="polite" aria-label="Loading NaijaBite">
+    <div class="pl-stage">
+      <svg class="pl-pot" viewBox="0 0 200 180" aria-hidden="true">
+        <g class="pl-steam" fill="none" stroke="#f4f8f2" stroke-width="5" stroke-linecap="round">
+          <path d="M76 58c-11-12 11-20 0-34" />
+          <path d="M100 52c-11-12 11-20 0-34" />
+          <path d="M124 58c-11-12 11-20 0-34" />
+        </g>
+        <g class="pl-lid">
+          <circle cx="100" cy="68" r="7" fill="#f0a81c" />
+          <ellipse cx="100" cy="84" rx="64" ry="10" fill="#f0a81c" />
+        </g>
+        <rect x="26" y="102" width="20" height="9" rx="4.5" fill="#f0a81c" />
+        <rect x="154" y="102" width="20" height="9" rx="4.5" fill="#f0a81c" />
+        <path d="M40 92h120v20c0 34-27 56-60 56s-60-22-60-56z" fill="#d6281f" />
+        <path d="M40 118h120" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" />
+        <path d="M52 138h96" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" />
+      </svg>
+
+      <h1 class="pl-word" aria-hidden="true">
+        <span style="--i:0">N</span><span style="--i:1">a</span><span style="--i:2">i</span><span
+          style="--i:3">j</span><span style="--i:4">a</span><span style="--i:5">B</span><span class="pl-fork"
+          style="--i:6"><svg viewBox="0 0 20 56" aria-hidden="true">
+            <path d="M3.5 2v12a6.5 6.5 0 0 0 13 0V2M10 2v52" fill="none" stroke="currentColor" stroke-width="3.2"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg></span><span style="--i:7">t</span><span style="--i:8">e</span>
+      </h1>
+      <p class="pl-tag">Modern Nigerian &amp; Afro-Fusion Kitchen</p>
+
+      <div class="pl-progress">
+        <div class="pl-bar"><i></i></div>
+        <div class="pl-meta"><span class="pl-msg">Lighting the stove...</span><span class="pl-pct">0%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-nav" id="top">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="nav-brand" href="index.html" aria-label="NaijaBite home">
+        <span aria-hidden="true">NaijaB<svg class="nav-fork" viewBox="0 0 20 56">
+            <path d="M3.5 2v12a6.5 6.5 0 0 0 13 0V2M10 2v52" fill="none" stroke="currentColor" stroke-width="3.2"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>te</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reservations">Reservations</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-order" href="YOUR-LINK">
+            <span class="roll"><span class="roll-inner"><span>Order online</span><span aria-hidden="true">Order
+                  online</span></span></span>
+          </a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h2>Modern Nigerian & Afro-Fusion Kitchen</h2>
+      <p>Smoky jollof. Peppered suya. Naija flavour, plated with love.</p>
+      <a class="hero-btn" href="#menu">Discover Menus</a>
+    </div>
+  </section>
+
+<!-- About Us Teaser Section -->
+  <section class="about-teaser" id="about">
+    <div class="about-container reveal-on-scroll">
+      <div class="about-text">
+        <span class="about-eyebrow">Our Heritage</span>
+        <h2>From Mama’s Firewood Kitchen to Your Table.</h2>
+        <p>
+          Every great Nigerian meal starts with patience—the slow sizzle of blended ata rodo, 
+          the unmistakable aroma of smoky firewood jollof rising on a Sunday afternoon, and the 
+          warmth of a table where nobody leaves hungry. NaijaBite was born from a simple promise: 
+          to bring the soul of our childhood kitchens into a modern space, plated with love.
+        </p>
+        <a class="story-btn" href="about.html">
+          <span>Read Our Full Story</span>
+          <span class="story-btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="about-media">
+        <div class="about-img-frame">
+          <!-- Replace with a high-res photo of your signature dish or kitchen -->
+          <img src="woman.png" alt="Woman holding food" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
