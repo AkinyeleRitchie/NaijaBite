@@ -101,37 +101,6 @@
   update();
 })();
 
-/* ---------- Early Lazy-Load for Menu Images ---------- */
-(function () {
-  var lazyImgs = document.querySelectorAll('img[data-src]');
-  if (!lazyImgs.length) return;
-
-  function loadImg(img) {
-    var src = img.getAttribute('data-src');
-    if (!src) return;
-    img.src = src;
-    img.removeAttribute('data-src');
-  }
-
-  if (!('IntersectionObserver' in window)) {
-    lazyImgs.forEach(loadImg);
-    return;
-  }
-
-  var imgObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        loadImg(entry.target);
-        imgObserver.unobserve(entry.target);
-      }
-    });
-  }, {
-    rootMargin: '600px 0px' // Starts downloading 600px before entering the screen
-  });
-
-  lazyImgs.forEach(function (img) { imgObserver.observe(img); });
-})();
-
 /* ---------- Scroll reveal ---------- */
 (function () {
   var items = document.querySelectorAll('.reveal-on-scroll');
@@ -293,10 +262,10 @@
     return t ? t.textContent.trim() : card.getAttribute('data-name');
   }
 
-  // Use the same photo the card shows (supports both loaded src and pending data-src).
+  // Use the same photo the card shows (uses standard src attribute).
   function cardImg(card) {
     var i = card.querySelector('.mm-img img');
-    return (i && (i.getAttribute('src') || i.getAttribute('data-src'))) || card.getAttribute('data-img');
+    return (i && i.getAttribute('src')) || card.getAttribute('data-img');
   }
 
   function add(card) {
