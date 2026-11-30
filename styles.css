@@ -173,6 +173,18 @@ body.is-loading .site-nav { transform: translateY(-100%); }
   overflow: visible;
 }
 
+.nav-pot {
+  height: 1.5em;
+  width: auto;
+  flex-shrink: 0;
+  overflow: visible;
+  height: 1.5em;
+  width: auto;
+  flex-shrink: 0;
+  overflow: visible;
+  transform: translateY(-.28em);
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -618,7 +630,7 @@ body:not(.is-loading) .hero-content > :nth-child(3) { animation-delay: .95s; }
 
 /* ---------- Best sellers (mini menu) ---------- */
 .mini-menu {
-  padding: clamp(64px, 9vw, 110px) clamp(20px, 5vw, 64px);
+  padding: clamp(64px, 9vw, 110px) clamp(20px, 5vw, 64px) clamp(24px, 4vw, 48px);
   background: linear-gradient(to bottom, var(--nb-base) 0, var(--nb-green-deep) 100%);
   color: var(--nb-chalk);
   font-family: "Figtree", system-ui, sans-serif;
@@ -926,7 +938,7 @@ body.cart-open { overflow: hidden; }
 
 /* ---------- Reservations ---------- */
 .reservation {
-  padding: clamp(64px, 9vw, 110px) 0 clamp(40px, 6vw, 72px);
+  padding: clamp(24px, 4vw, 48px) 0 clamp(40px, 6vw, 72px);
   background: var(--nb-green-deep);
   color: var(--nb-chalk);
   font-family: "Figtree", system-ui, sans-serif;
@@ -959,6 +971,18 @@ body.cart-open { overflow: hidden; }
   animation-delay: calc(var(--d, 0) * 200ms);
 }
 @keyframes rs-in { from { opacity: 0; transform: translateX(-90px); } }
+
+/* Faster reveal for the reservation section */
+.is-visible .rs-photo {
+  animation-duration: .5s;          /* was 1s */
+  animation-delay: calc(var(--d, 0) * 100ms);   /* was 200ms */
+}
+
+.reservation .is-visible .rv,
+.reservation .rv.is-visible {
+  animation-duration: .45s;         /* was .85s */
+  animation-delay: calc(var(--d, 0) * 60ms);    /* was 110ms */
+}
 
 /* ...then keep drifting right as you scroll down (and back left as you scroll up) */
 .rs-drift {
@@ -994,6 +1018,12 @@ body.cart-open { overflow: hidden; }
 }
 @media (max-width: 420px) {
   .rs-text .story-btn { width: 100%; justify-content: space-between; }
+}
+
+@media (min-width: 861px) {
+  .rs-text {
+    transform: translateY(-40px);
+  }
 }
 
 /* ---------- Footer ---------- */

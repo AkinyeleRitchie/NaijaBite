@@ -49,12 +49,32 @@
   </noscript>
   <noscript>
     <style>
-      .rv { opacity: 1; }
-      .about-img-frame img { clip-path: none; transform: none; }
-      .about-img-frame::after { opacity: 1; }
-      .rs-photo { opacity: 1; }
-      .mm-more .btn-roll { opacity: 1; }
-      .cart-fab, .cart-overlay, .cart-drawer { display: none; }
+      .rv {
+        opacity: 1;
+      }
+
+      .about-img-frame img {
+        clip-path: none;
+        transform: none;
+      }
+
+      .about-img-frame::after {
+        opacity: 1;
+      }
+
+      .rs-photo {
+        opacity: 1;
+      }
+
+      .mm-more .btn-roll {
+        opacity: 1;
+      }
+
+      .cart-fab,
+      .cart-overlay,
+      .cart-drawer {
+        display: none;
+      }
     </style>
   </noscript>
 </head>
@@ -100,6 +120,20 @@
   <header class="site-nav" id="top">
     <nav class="nav-inner" aria-label="Main">
       <a class="nav-brand" href="index.html" aria-label="NaijaBite home">
+        <svg class="nav-pot" viewBox="0 0 200 180" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+            <path d="M76 58c-11-12 11-20 0-34" />
+            <path d="M100 52c-11-12 11-20 0-34" />
+            <path d="M124 58c-11-12 11-20 0-34" />
+          </g>
+          <circle cx="100" cy="68" r="7" fill="#f0a81c" />
+          <ellipse cx="100" cy="84" rx="64" ry="10" fill="#f0a81c" />
+          <rect x="26" y="102" width="20" height="9" rx="4.5" fill="#f0a81c" />
+          <rect x="154" y="102" width="20" height="9" rx="4.5" fill="#f0a81c" />
+          <path d="M40 92h120v20c0 34-27 56-60 56s-60-22-60-56z" fill="#d6281f" />
+          <path d="M40 118h120" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" />
+          <path d="M52 138h96" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" />
+        </svg>
         <span aria-hidden="true">NaijaB<svg class="nav-fork" viewBox="0 0 20 56">
             <path d="M3.5 2v12a6.5 6.5 0 0 0 13 0V2M10 2v52" fill="none" stroke="currentColor" stroke-width="3.2"
               stroke-linecap="round" stroke-linejoin="round" />
@@ -133,7 +167,7 @@
     </div>
   </section>
 
-<!-- About Us Teaser Section -->
+  <!-- About Us Teaser Section -->
   <section class="about-teaser" id="about">
     <div class="about-container reveal-on-scroll">
       <div class="about-text">
@@ -149,8 +183,9 @@
           <a class="story-btn" href="#about">
             <span>Read Our Full Story</span>
             <span class="story-btn-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </span>
           </a>
@@ -172,56 +207,87 @@
       <div class="mm-head reveal-on-scroll">
         <span class="about-eyebrow rv" style="--d:0">Best Sellers</span>
         <h2 class="rv" id="mm-title" style="--d:1">Our most-ordered combos</h2>
-        <p class="rv" style="--d:2">Six plates our guests keep coming back for. Add them to your cart and we’ll have them ready.</p>
+        <p class="rv" style="--d:2">Six plates our guests keep coming back for. Add them to your cart and we’ll have
+          them ready.</p>
       </div>
 
       <div class="mm-grid">
         <!-- Replace each image path with your own photo. Edit name, price (in naira, numbers only) and id as needed. -->
-        <article class="mm-card rv reveal-on-scroll" style="--d:0" data-id="jollof-chicken" data-name="Smoky Jollof &amp; Chicken" data-price="5500" data-img="images/Smoky jollof and chicken.webp" data-emoji="🍛">
-          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍛</span><img src="images/Smoky jollof and chicken.webp" alt="Smoky jollof rice with chicken" onerror="this.remove()" loading="lazy" decoding="async"></div>
+        <article class="mm-card rv reveal-on-scroll" style="--d:0" data-id="jollof-chicken"
+          data-name="Smoky Jollof &amp; Chicken" data-price="5500" data-img="images/Smoky jollof and chicken.webp"
+          data-emoji="🍛">
+          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍛</span><img
+              src="images/Smoky jollof and chicken.webp" alt="Smoky jollof rice with chicken" onerror="this.remove()"
+              loading="lazy" decoding="async"></div>
           <div class="mm-body">
             <h3 class="mm-title">Smoky Jollof &amp; Chicken</h3>
-            <div class="mm-foot"><span class="mm-price">₦5,500</span><button class="mm-add" type="button">Add to cart</button></div>
+            <div class="mm-foot"><span class="mm-price">₦5,500</span><button class="mm-add" type="button">Add to
+                cart</button></div>
           </div>
         </article>
 
-        <article class="mm-card rv reveal-on-scroll" style="--d:1" data-id="suya-platter" data-name="Peppered Suya Platter" data-price="6000" data-img="images/peppered suya platter.webp" data-emoji="🍢">
-          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍢</span><img src="images/peppered suya platter.webp" alt="Peppered suya platter" onerror="this.remove()" loading="lazy" decoding="async"></div>
+        <article class="mm-card rv reveal-on-scroll" style="--d:1" data-id="suya-platter"
+          data-name="Peppered Suya Platter" data-price="6000" data-img="images/peppered suya platter.webp"
+          data-emoji="🍢">
+          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍢</span><img
+              src="images/peppered suya platter.webp" alt="Peppered suya platter" onerror="this.remove()" loading="lazy"
+              decoding="async"></div>
           <div class="mm-body">
             <h3 class="mm-title">Peppered Suya Platter</h3>
-            <div class="mm-foot"><span class="mm-price">₦6,000</span><button class="mm-add" type="button">Add to cart</button></div>
+            <div class="mm-foot"><span class="mm-price">₦6,000</span><button class="mm-add" type="button">Add to
+                cart</button></div>
           </div>
         </article>
 
-        <article class="mm-card rv reveal-on-scroll" style="--d:2" data-id="fried-rice-turkey" data-name="Fried Rice &amp; Turkey" data-price="6500" data-img="images/fried rice and turkey.webp" data-emoji="🍗">
-          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍗</span><img src="images/fried rice and turkey.webp" alt="Fried rice with turkey" onerror="this.remove()" loading="lazy" decoding="async"></div>
+        <article class="mm-card rv reveal-on-scroll" style="--d:2" data-id="fried-rice-turkey"
+          data-name="Fried Rice &amp; Turkey" data-price="6500" data-img="images/fried rice and turkey.webp"
+          data-emoji="🍗">
+          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍗</span><img
+              src="images/fried rice and turkey.webp" alt="Fried rice with turkey" onerror="this.remove()"
+              loading="lazy" decoding="async"></div>
           <div class="mm-body">
             <h3 class="mm-title">Fried Rice &amp; Turkey</h3>
-            <div class="mm-foot"><span class="mm-price">₦8,500</span><button class="mm-add" type="button">Add to cart</button></div>
+            <div class="mm-foot"><span class="mm-price">₦8,500</span><button class="mm-add" type="button">Add to
+                cart</button></div>
           </div>
         </article>
 
-        <article class="mm-card rv reveal-on-scroll" style="--d:0" data-id="egusi-pounded-yam" data-name="Egusi &amp; Pounded Yam" data-price="7000" data-img="images/egunsi and pounded yam.webp" data-emoji="🥘">
-          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🥘</span><img src="images/egunsi and pounded yam.webp" alt="Egusi soup with pounded yam" onerror="this.remove()" loading="lazy" decoding="async"></div>
+        <article class="mm-card rv reveal-on-scroll" style="--d:0" data-id="egusi-pounded-yam"
+          data-name="Egusi &amp; Pounded Yam" data-price="7000" data-img="images/egunsi and pounded yam.webp"
+          data-emoji="🥘">
+          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🥘</span><img
+              src="images/egunsi and pounded yam.webp" alt="Egusi soup with pounded yam" onerror="this.remove()"
+              loading="lazy" decoding="async"></div>
           <div class="mm-body">
             <h3 class="mm-title">Egusi &amp; Pounded Yam</h3>
-            <div class="mm-foot"><span class="mm-price">₦10,000</span><button class="mm-add" type="button">Add to cart</button></div>
+            <div class="mm-foot"><span class="mm-price">₦10,000</span><button class="mm-add" type="button">Add to
+                cart</button></div>
           </div>
         </article>
 
-        <article class="mm-card rv reveal-on-scroll" style="--d:1" data-id="gizzard-dodo" data-name="Peppered Gizzard &amp; Dodo" data-price="4500" data-img="images/peppered gizzard and dodo.webp" data-emoji="🍌">
-          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍌</span><img src="images/peppered gizzard and dodo.webp" alt="Peppered gizzard with fried plantain" onerror="this.remove()" loading="lazy" decoding="async"></div>
+        <article class="mm-card rv reveal-on-scroll" style="--d:1" data-id="gizzard-dodo"
+          data-name="Peppered Gizzard &amp; Dodo" data-price="4500" data-img="images/peppered gizzard and dodo.webp"
+          data-emoji="🍌">
+          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍌</span><img
+              src="images/peppered gizzard and dodo.webp" alt="Peppered gizzard with fried plantain"
+              onerror="this.remove()" loading="lazy" decoding="async"></div>
           <div class="mm-body">
             <h3 class="mm-title">Peppered Gizzard &amp; Dodo</h3>
-            <div class="mm-foot"><span class="mm-price">₦7,500</span><button class="mm-add" type="button">Add to cart</button></div>
+            <div class="mm-foot"><span class="mm-price">₦7,500</span><button class="mm-add" type="button">Add to
+                cart</button></div>
           </div>
         </article>
 
-        <article class="mm-card rv reveal-on-scroll" style="--d:2" data-id="amala-ewedu" data-name="Amala, Ewedu &amp; Gbegiri" data-price="5000" data-img="images/amala, ewedu and gbegiri.webp" data-emoji="🍲">
-          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍲</span><img src="images/amala, ewedu and gbegiri.webp" alt="Amala with ewedu and gbegiri" onerror="this.remove()" loading="lazy" decoding="async"></div>
+        <article class="mm-card rv reveal-on-scroll" style="--d:2" data-id="amala-ewedu"
+          data-name="Amala, Ewedu &amp; Gbegiri" data-price="5000" data-img="images/amala, ewedu and gbegiri.webp"
+          data-emoji="🍲">
+          <div class="mm-img"><span class="mm-ph" aria-hidden="true">🍲</span><img
+              src="images/amala, ewedu and gbegiri.webp" alt="Amala with ewedu and gbegiri" onerror="this.remove()"
+              loading="lazy" decoding="async"></div>
           <div class="mm-body">
             <h3 class="mm-title">Amala, Ewedu &amp; Gbegiri</h3>
-            <div class="mm-foot"><span class="mm-price">₦10,500</span><button class="mm-add" type="button">Add to cart</button></div>
+            <div class="mm-foot"><span class="mm-price">₦10,500</span><button class="mm-add" type="button">Add to
+                cart</button></div>
           </div>
         </article>
       </div>
@@ -229,7 +295,8 @@
       <div class="mm-more reveal-on-scroll">
         <!-- Point this at your full menu page -->
         <a class="btn-roll" href="menu.html">
-          <span class="roll"><span class="roll-inner"><span>View full menu</span><span aria-hidden="true">View full menu</span></span></span>
+          <span class="roll"><span class="roll-inner"><span>View full menu</span><span aria-hidden="true">View full
+                menu</span></span></span>
         </a>
       </div>
     </div>
@@ -257,11 +324,14 @@
         </p>
         <div class="rv" style="--d:3">
           <!-- Opens WhatsApp with a ready-made message. Change the link if you use a booking form instead. -->
-          <a class="story-btn" href="https://wa.me/2347061848291?text=Hello%20NaijaBite%2C%20I%27d%20like%20to%20make%20a%20reservation." target="_blank" rel="noopener">
+          <a class="story-btn"
+            href="https://wa.me/2347061848291?text=Hello%20NaijaBite%2C%20I%27d%20like%20to%20make%20a%20reservation."
+            target="_blank" rel="noopener">
             <span>Make a reservation</span>
             <span class="story-btn-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </span>
           </a>
@@ -289,7 +359,10 @@
             <path d="M40 118h120" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" />
             <path d="M52 138h96" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" />
           </svg>
-          <span class="ft-word" aria-hidden="true">NaijaB<svg class="nav-fork" viewBox="0 0 20 56"><path d="M3.5 2v12a6.5 6.5 0 0 0 13 0V2M10 2v52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg>te</span>
+          <span class="ft-word" aria-hidden="true">NaijaB<svg class="nav-fork" viewBox="0 0 20 56">
+              <path d="M3.5 2v12a6.5 6.5 0 0 0 13 0V2M10 2v52" fill="none" stroke="currentColor" stroke-width="3.2"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>te</span>
         </a>
 
         <address class="ft-address">
@@ -322,17 +395,31 @@
         <!-- Replace each link with your real page -->
         <ul class="ft-social">
           <li><a href="https://www.instagram.com/YOUR-HANDLE" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg>
-            Instagram</a></li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              Instagram</a></li>
           <li><a href="https://www.facebook.com/YOUR-PAGE" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.4h-3.3V8.3c0-1 .4-1.7 1.8-1.7h1.6V3.5c-.3 0-1.3-.1-2.4-.1-2.5 0-4.1 1.5-4.1 4.2v2.8H7.6v3.4h2.8V22h3.1z" /></svg>
-            Facebook</a></li>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M13.5 22v-8.2h2.8l.5-3.4h-3.3V8.3c0-1 .4-1.7 1.8-1.7h1.6V3.5c-.3 0-1.3-.1-2.4-.1-2.5 0-4.1 1.5-4.1 4.2v2.8H7.6v3.4h2.8V22h3.1z" />
+              </svg>
+              Facebook</a></li>
           <li><a href="https://x.com/YOUR-HANDLE" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
-            X (formerly Twitter)</a></li>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              X (formerly Twitter)</a></li>
           <li><a href="https://www.tiktok.com/@YOUR-HANDLE" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" /></svg>
-            TikTok</a></li>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
+              </svg>
+              TikTok</a></li>
         </ul>
       </div>
 
@@ -353,9 +440,12 @@
   </footer>
 
   <!-- Cart: floating button + slide-in panel -->
-  <button class="cart-fab" id="cart-toggle" type="button" aria-label="Open cart" aria-expanded="false" aria-controls="cart-drawer">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" />
+  <button class="cart-fab" id="cart-toggle" type="button" aria-label="Open cart" aria-expanded="false"
+    aria-controls="cart-drawer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="20" r="1.4" />
+      <circle cx="18" cy="20" r="1.4" />
       <path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6" />
     </svg>
     <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
@@ -367,7 +457,10 @@
     <header class="cart-head">
       <h2 id="cart-title">Your cart</h2>
       <button class="cart-close" id="cart-close" type="button" aria-label="Close cart">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
       </button>
     </header>
     <p class="cart-empty" id="cart-empty">Your cart is empty. Add a combo from the menu to get started.</p>
