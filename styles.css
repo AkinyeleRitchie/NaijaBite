@@ -8,6 +8,8 @@
   --nb-chalk: #f4f8f2;
   --nb-base: #101512;   /* page + preloader background */
   --nav-h: 68px;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;   /* artistic headings */
+  --font-script: "Caveat", "Segoe Script", cursive;                /* handwritten accents */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -306,7 +308,7 @@ body:not(.is-loading) .hero::before { transform: scale(1); }
     radial-gradient(ellipse at center, rgba(0,0,0,.55) 0%, rgba(0,0,0,.4) 60%, rgba(0,0,0,.25) 100%);
 }
 .hero-content { position: relative; z-index: 1; padding: 24px; }
-.hero-content h2 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: clamp(2rem, 6vw, 4rem); margin: 0 0 12px; }
+.hero-content h2 { font-family: var(--font-display); font-weight: 800; font-optical-sizing: auto; font-size: clamp(2rem, 6vw, 4rem); margin: 0 0 12px; }
 .hero-content p { font-size: 1.1rem; margin: 0 0 20px; opacity: .9; }
 .hero-btn {
   display: inline-block;
@@ -376,16 +378,19 @@ body:not(.is-loading) .hero-content > :nth-child(3) { animation-delay: .95s; }
 
 .about-eyebrow {
   display: inline-block;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-family: var(--font-script);
+  letter-spacing: 0.01em;
+  font-size: 1.7rem;
+  line-height: 1;
+  font-weight: 700;
   color: var(--nb-gold);
   margin-bottom: 14px;
 }
 
 .about-text h2 {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 800;
   font-size: clamp(2rem, 4.2vw, 3.1rem);
   line-height: 1.12;
   margin: 0 0 20px;
@@ -437,6 +442,22 @@ body:not(.is-loading) .hero-content > :nth-child(3) { animation-delay: .95s; }
   transform: translateX(4px) rotate(-15deg);
 }
 
+/* Reservation button: gentle bounce, stops on hover/focus and shows the normal hover effect */
+.rs-text .story-btn {
+  animation: rs-bounce 1.6s ease-in-out 1s infinite;
+}
+.rs-text .story-btn:hover,
+.rs-text .story-btn:focus-visible {
+  animation: none;
+}
+@keyframes rs-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-text .story-btn { animation: none; }
+}
+
 /* Editorial Image Frame */
 .about-img-frame {
   position: relative;
@@ -484,7 +505,9 @@ body:not(.is-loading) .hero-content > :nth-child(3) { animation-delay: .95s; }
 }
 
 .about-hero h1 {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 800;
   font-size: clamp(2.4rem, 5.5vw, 4.2rem);
   line-height: 1.08;
   margin: 0;
@@ -522,7 +545,9 @@ body:not(.is-loading) .hero-content > :nth-child(3) { animation-delay: .95s; }
 }
 
 .pillar h3 {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 600;
   color: var(--nb-gold);
   margin: 0 0 8px;
   font-size: 1.2rem;
@@ -598,9 +623,9 @@ body:not(.is-loading) .hero-content > :nth-child(3) { animation-delay: .95s; }
   border-radius: 50%;
   background: var(--nb-green);
   color: var(--nb-gold);
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
-  font-weight: 800;
-  font-size: 1rem;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: 1.3rem;
   line-height: 1.15;
   text-align: center;
   box-shadow: 0 14px 30px rgba(0, 0, 0, .45);
@@ -638,7 +663,9 @@ body:not(.is-loading) .hero-content > :nth-child(3) { animation-delay: .95s; }
 .mm-inner { max-width: 1180px; margin: 0 auto; }
 .mm-head { max-width: 620px; margin: 0 auto clamp(32px, 5vw, 56px); text-align: center; }
 .mm-head h2 {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 800;
   font-size: clamp(2rem, 4.2vw, 3.1rem);
   line-height: 1.12;
   margin: 0 0 14px;
@@ -685,7 +712,7 @@ body:not(.is-loading) .hero-content > :nth-child(3) { animation-delay: .95s; }
 .mm-card:hover .mm-img img { transform: scale(1.08); }
 
 .mm-body { display: flex; flex-direction: column; gap: 16px; padding: 18px 20px 20px; flex: 1; }
-.mm-title { margin: 0; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 1.2rem; line-height: 1.25; }
+.mm-title { margin: 0; font-family: var(--font-display); font-weight: 800; font-optical-sizing: auto; font-size: 1.2rem; line-height: 1.25; }
 .mm-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: auto; }
 .mm-price { font-weight: 600; font-size: 1.15rem; color: var(--nb-gold); font-variant-numeric: tabular-nums; }
 .mm-add {
@@ -797,7 +824,7 @@ body.cart-open { overflow: hidden; }
   padding: 20px 20px 16px;
   border-bottom: 1px solid rgba(244, 248, 242, .1);
 }
-.cart-head h2 { margin: 0; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 1.5rem; }
+.cart-head h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-optical-sizing: auto; font-size: 1.5rem; }
 .cart-close {
   width: 40px;
   height: 40px;
@@ -1004,7 +1031,9 @@ body.cart-open { overflow: hidden; }
 .rs-b img { border-radius: 50%; }
 
 .rs-text h2 {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 800;
   font-size: clamp(2rem, 4.2vw, 3.1rem);
   line-height: 1.12;
   margin: 0 0 20px;
@@ -1033,7 +1062,20 @@ body.cart-open { overflow: hidden; }
   background: linear-gradient(to bottom, var(--nb-green-deep) 0, var(--nb-base) 120px);
   color: var(--nb-chalk);
   font-family: "Figtree", system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
 }
+/* white particles drifting behind the footer content */
+.ft-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.ft-inner,
+.ft-bottom { position: relative; z-index: 1; }
 .ft-inner {
   width: min(1240px, calc(100% - 2 * clamp(20px, 5vw, 64px)));
   margin: 0 auto;

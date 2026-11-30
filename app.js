@@ -372,6 +372,105 @@
   update();
 })();
 
+/* ---------- Footer: white particles drifting up, down and all around ---------- */
+(function () {
+  var footer = document.querySelector('.site-footer');
+  var canvas = footer && footer.querySelector('.ft-particles');
+  if (!canvas || !canvas.getContext) return;
+
+  var ctx = canvas.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var w = 0, h = 0, dots = [], running = false, raf = 0, last = 0;
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function make() {
+    var angle = Math.random() * Math.PI * 2;   // any direction: up, down, sideways
+    var speed = rand(8, 28);                   // px per second
+    return {
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      r: rand(0.8, 2.8),
+      a: rand(0.25, 0.85),
+      ph: Math.random() * Math.PI * 2,         // wobble phase
+      ws: rand(0.4, 1.2),                      // wobble speed
+      wa: rand(6, 22),                         // wobble amount
+      tw: rand(0.5, 1.5)                       // twinkle speed
+    };
+  }
+
+  function resize() {
+    var r = footer.getBoundingClientRect();
+    w = r.width; h = r.height;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.max(30, Math.min(110, Math.round((w * h) / 9000)));
+    dots = [];
+    for (var i = 0; i < count; i++) dots.push(make());
+    draw(0);
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i];
+      var x = d.x + Math.sin(t * d.ws + d.ph) * d.wa;
+      var y = d.y + Math.cos(t * d.ws * 0.8 + d.ph) * d.wa * 0.6;
+      var tw = 0.65 + 0.35 * Math.sin(t * d.tw + d.ph);
+      ctx.globalAlpha = d.a * tw;
+      ctx.beginPath();
+      ctx.arc(x, y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function step(now) {
+    if (!running) return;
+    var dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i];
+      d.x += d.vx * dt;
+      d.y += d.vy * dt;
+      // wrap around the edges so they keep flowing everywhere
+      if (d.x < -30) d.x = w + 30; else if (d.x > w + 30) d.x = -30;
+      if (d.y < -30) d.y = h + 30; else if (d.y > h + 30) d.y = -30;
+    }
+    draw(now / 1000);
+    raf = requestAnimationFrame(step);
+  }
+
+  function start() {
+    if (running || reduce) return;
+    running = true;
+    last = performance.now();
+    raf = requestAnimationFrame(step);
+  }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+
+  resize();
+  var resizeT;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(resize, 150);
+  });
+
+  // only animate while the footer is on screen
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries[0].isIntersecting ? start() : stop();
+    }).observe(footer);
+  } else {
+    start();
+  }
+})();
+
 /* ---------- Footer year ---------- */
 (function () {
   var y = document.getElementById('ft-year');
