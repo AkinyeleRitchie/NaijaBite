@@ -1,11 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NaijaBite - About</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Story | NaijaBite - Modern Nigerian &amp; Afro-Fusion Kitchen</title>
+
+  <link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+  <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Caveat:wght@600;700&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="about.css">
+  <noscript><style>.rv{opacity:1}</style></noscript>
 </head>
-<body>
-    
+
+<body class="ab-page">
+
+  <header class="site-nav" id="top">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="nav-brand" href="index.html" aria-label="NaijaBite home">
+        <svg class="nav-pot" viewBox="0 0 200 180" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+            <path d="M76 58c-11-12 11-20 0-34" /><path d="M100 52c-11-12 11-20 0-34" /><path d="M124 58c-11-12 11-20 0-34" />
+          </g>
+          <circle cx="100" cy="68" r="7" fill="#f0a81c" />
+          <ellipse cx="100" cy="84" rx="64" ry="10" fill="#f0a81c" />
+          <rect x="26" y="102" width="20" height="9" rx="4.5" fill="#f0a81c" />
+          <rect x="154" y="102" width="20" height="9" rx="4.5" fill="#f0a81c" />
+          <path d="M40 92h120v20c0 34-27 56-60 56s-60-22-60-56z" fill="#d6281f" />
+          <path d="M40 118h120" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" />
+          <path d="M52 138h96" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" />
+        </svg>
+        <span aria-hidden="true">NaijaB<svg class="nav-fork" viewBox="0 0 20 56"><path d="M3.5 2v12a6.5 6.5 0 0 0 13 0V2M10 2v52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg>te</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" aria-current="page">About us</a></li>
+        <li><a href="index.html#menu">Menu</a></li>
+        <li><a href="index.html#reservations">Reservations</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-order" href="YOUR-LINK">
+            <span class="roll"><span class="roll-inner"><span>Order online</span><span aria-hidden="true">Order online</span></span></span>
+          </a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero: fills the screen, four photos fly in (two from each side) -->
+    <section class="ab-hero">
+      <!-- Swap these four for your own photos. Transparent PNG cut-outs (onion, pepper) also work: add class "cut" to the .ab-fly-in -->
+      <div class="ab-fly f1"><div class="ab-fly-in"><img src="images/Smoky jollof and chicken.webp" alt="" onerror="this.remove()"></div></div>
+      <div class="ab-fly f2"><div class="ab-fly-in"><img src="images/peppered suya platter.webp" alt="" onerror="this.remove()"></div></div>
+      <div class="ab-fly f3"><div class="ab-fly-in"><img src="images/fried rice and turkey.webp" alt="" onerror="this.remove()"></div></div>
+      <div class="ab-fly f4"><div class="ab-fly-in"><img src="images/egunsi and pounded yam.webp" alt="" onerror="this.remove()"></div></div>
+
+      <div class="ab-hero-in reveal-on-scroll">
+        <span class="about-eyebrow rv" style="--d:0">Our Story</span>
+        <h1 class="rv" style="--d:1">Every plate brings you <em>back home.</em></h1>
+        <p class="rv" style="--d:2">From Mama’s firewood kitchen in Ekiti to your table in Ado Ekiti, NaijaBite is about more than food. It’s bold Nigerian flavour, tradition and soulful nourishment.</p>
+        <div class="rv" style="--d:3"><a class="btn-roll ab-btn-dark" href="YOUR-LINK"><span class="roll"><span class="roll-inner"><span>Order now</span><span aria-hidden="true">Order now</span></span></span></a></div>
+      </div>
+    </section>
+
+    <!-- 2. Journey -->
+    <section class="ab-journey" id="journey">
+      <div class="ab-wrap ab-jgrid">
+        <div class="ab-jphoto rv reveal-on-scroll" style="--d:0">
+          <div class="ab-jframe"><span class="ab-ph"></span><img src="images/woman.webp" alt="A woman serving a plate of jollof rice, chicken and plantain" loading="lazy" onerror="this.remove()"></div>
+        </div>
+        <div class="ab-jtext reveal-on-scroll">
+          <span class="about-eyebrow rv" style="--d:0">Our journey</span>
+          <h2 class="rv" style="--d:1">How a Sunday pot became a full house</h2>
+          <ol class="ab-steps">
+            <li class="ab-step rv" style="--d:2"><small>The beginning</small><h3>The Sunday pot</h3><p>In our house in Ekiti, Sunday started with firewood. Mama’s big pot of smoky jollof drew the whole street. Nobody was invited. Everybody came.</p></li>
+            <li class="ab-step rv" style="--d:3"><small>The promise</small><h3>Cook it the way it deserves</h3><p>We spent years chasing that taste and never found it. So we promised to bring Mama’s table to Ado Ekiti: slow, smoky and generous.</p></li>
+            <li class="ab-step rv" style="--d:4"><small>The first tables</small><h3>Adebayo Road</h3><p>We opened opposite Ceci Supermarket with a few tables and one very big pot. Neighbours came for the jollof and stayed for the suya.</p></li>
+            <li class="ab-step rv" style="--d:5"><small>Word spreads</small><h3>Regulars, queues and celebrations</h3><p>Guests turned into regulars, and regulars brought their families, birthdays and weddings. Quality never slipped, so the pot kept getting bigger.</p></li>
+            <li class="ab-step rv" style="--d:6"><small>Today</small><h3>Modern, never forgetful</h3><p>Now we plate with more flair, play with Afro-fusion ideas and take orders online. The heart is unchanged: blended fresh, cooked slow, served warm.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Staff gallery (photos only, no captions) -->
+    <section class="ab-gallery" aria-labelledby="ab-gal-title">
+      <div class="ab-head reveal-on-scroll">
+        <span class="about-eyebrow rv" style="--d:0">Meet the team</span>
+        <h2 class="rv" id="ab-gal-title" style="--d:1">The hands behind the pot</h2>
+      </div>
+      <div class="ab-marquee">
+        <div class="ab-track">
+          <ul class="ab-set">
+            <!-- Replace images/staff1.webp ... staff6.webp with your real staff photos -->
+            <li><div class="ab-staff"><span class="ab-ph person"></span><img src="images/staff1.webp" alt="NaijaBite team member" onerror="this.remove()"></div></li>
+            <li><div class="ab-staff"><span class="ab-ph person"></span><img src="images/staff2.webp" alt="NaijaBite team member" onerror="this.remove()"></div></li>
+            <li><div class="ab-staff"><span class="ab-ph person"></span><img src="images/staff3.webp" alt="NaijaBite team member" onerror="this.remove()"></div></li>
+            <li><div class="ab-staff"><span class="ab-ph person"></span><img src="images/staff4.webp" alt="NaijaBite team member" onerror="this.remove()"></div></li>
+            <li><div class="ab-staff"><span class="ab-ph person"></span><img src="images/staff5.webp" alt="NaijaBite team member" onerror="this.remove()"></div></li>
+            <li><div class="ab-staff"><span class="ab-ph person"></span><img src="images/staff6.webp" alt="NaijaBite team member" onerror="this.remove()"></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Map -->
+    <section class="ab-map" id="find-us">
+      <div class="ab-wrap ab-mgrid">
+        <div class="ab-mtext reveal-on-scroll">
+          <span class="about-eyebrow rv" style="--d:0">Find us</span>
+          <h2 class="rv" style="--d:1">Come and say hello</h2>
+          <p class="rv" style="--d:2">Opposite Ceci Supermarket, Adebayo Road, Ado Ekiti, Ekiti State</p>
+          <ul class="ab-hours rv" style="--d:3">
+            <li><span>Mon – Fri</span>8 AM – 10 PM</li>
+            <li><span>Saturday</span>10 AM – 11 PM</li>
+            <li><span>Sunday</span>10 AM – 8 PM</li>
+          </ul>
+          <div class="rv" style="--d:4">
+            <a class="story-btn ab-fill" href="https://www.google.com/maps/search/?api=1&query=7.6211,5.2214" target="_blank" rel="noopener">
+              <span>Get directions</span>
+              <span class="story-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span>
+            </a>
+          </div>
+        </div>
+        <!-- Placeholder pin in Ado Ekiti. To use your exact spot, change the coordinates here and in the Get directions link -->
+        <div class="ab-mapbox rv reveal-on-scroll" style="--d:1">
+          <iframe title="NaijaBite on the map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=5.2054%2C7.6151%2C5.2374%2C7.6271&amp;layer=mapnik&amp;marker=7.6211%2C5.2214"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (same as the landing page) -->
+  <footer class="site-footer" id="contact">
+    <canvas class="ft-particles" aria-hidden="true"></canvas>
+    <div class="ft-inner">
+      <div class="ft-brand">
+        <a class="ft-logo" href="index.html" aria-label="NaijaBite home">
+          <svg class="ft-pot" viewBox="0 0 200 180" aria-hidden="true">
+            <g fill="none" stroke="#f4f8f2" stroke-width="5" stroke-linecap="round"><path d="M76 58c-11-12 11-20 0-34" /><path d="M100 52c-11-12 11-20 0-34" /><path d="M124 58c-11-12 11-20 0-34" /></g>
+            <circle cx="100" cy="68" r="7" fill="#f0a81c" /><ellipse cx="100" cy="84" rx="64" ry="10" fill="#f0a81c" />
+            <rect x="26" y="102" width="20" height="9" rx="4.5" fill="#f0a81c" /><rect x="154" y="102" width="20" height="9" rx="4.5" fill="#f0a81c" />
+            <path d="M40 92h120v20c0 34-27 56-60 56s-60-22-60-56z" fill="#d6281f" />
+            <path d="M40 118h120" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" /><path d="M52 138h96" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" />
+          </svg>
+          <span class="ft-word" aria-hidden="true">NaijaB<svg class="nav-fork" viewBox="0 0 20 56"><path d="M3.5 2v12a6.5 6.5 0 0 0 13 0V2M10 2v52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg>te</span>
+        </a>
+        <address class="ft-address">
+          <p>Opposite Ceci Supermarket, Adebayo Road, Ado Ekiti, Ekiti State</p>
+          <p class="ft-phones"><a href="tel:+2347061848291">+2347061848291</a><br><a href="tel:+2347053527547">+2347053527547</a></p>
+        </address>
+        <a class="ft-wa" href="https://wa.me/2347061848291" target="_blank" rel="noopener">Whatsapp</a>
+        <p class="ft-email"><a href="mailto:Naijabite@gmail.com">Naijabite@gmail.com</a></p>
+      </div>
+      <nav class="ft-col" aria-label="Quick links">
+        <h3>Quick links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="index.html#menu">Menu</a></li>
+          <li><a href="index.html#reservations">Reservations</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="YOUR-LINK">Order online</a></li>
+        </ul>
+      </nav>
+      <div class="ft-col">
+        <h3>Connect</h3>
+        <ul class="ft-social">
+          <li><a href="https://www.instagram.com/YOUR-HANDLE" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/YOUR-PAGE" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://x.com/YOUR-HANDLE" target="_blank" rel="noopener">X (formerly Twitter)</a></li>
+          <li><a href="https://www.tiktok.com/@YOUR-HANDLE" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+      <div class="ft-col ft-hours">
+        <h3>Opening hours</h3>
+        <ul>
+          <li><span>Monday – Friday</span>8 AM – 10 PM</li>
+          <li><span>Saturday</span>10 AM – 11 PM</li>
+          <li><span>Sunday</span>10 AM – 8 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>&copy; <span id="ft-year">2026</span> NaijaBite. All rights reserved.</span>
+      <span>Modern Nigerian &amp; Afro-Fusion Kitchen</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="about.js"></script>
 </body>
+
 </html>
