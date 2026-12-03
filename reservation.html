@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservations | NaijaBite - Modern Nigerian &amp; Afro-Fusion Kitchen</title>
+  <meta name="description" content="Book a table at NaijaBite in Ado Ekiti. Reserve your spot for lunch, dinner, or group gatherings.">
+
+  <link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+  <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Caveat:wght@600;700&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="reservation.css">
+  <noscript><style>.rv{opacity:1} .cart-fab,.cart-overlay,.cart-drawer{display:none}</style></noscript>
+</head>
+
+<body class="rs-page">
+
+  <header class="site-nav" id="top">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="nav-brand" href="index.html" aria-label="NaijaBite home">
+        <svg class="nav-pot" viewBox="0 0 200 180" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+            <path d="M76 58c-11-12 11-20 0-34" /><path d="M100 52c-11-12 11-20 0-34" /><path d="M124 58c-11-12 11-20 0-34" />
+          </g>
+          <circle cx="100" cy="68" r="7" fill="#f0a81c" />
+          <ellipse cx="100" cy="84" rx="64" ry="10" fill="#f0a81c" />
+          <rect x="26" y="102" width="20" height="9" rx="4.5" fill="#f0a81c" />
+          <rect x="154" y="102" width="20" height="9" rx="4.5" fill="#f0a81c" />
+          <path d="M40 92h120v20c0 34-27 56-60 56s-60-22-60-56z" fill="#d6281f" />
+          <path d="M40 118h120" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" />
+          <path d="M52 138h96" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" />
+        </svg>
+        <span aria-hidden="true">NaijaB<svg class="nav-fork" viewBox="0 0 20 56"><path d="M3.5 2v12a6.5 6.5 0 0 0 13 0V2M10 2v52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg>te</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reservation.html" aria-current="page">Reservations</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-order" href="menu.html">
+            <span class="roll"><span class="roll-inner"><span>Order online</span><span aria-hidden="true">Order online</span></span></span>
+          </a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="rs-main">
+    <!-- 1. Hero (Original Dark Green) -->
+    <section class="rs-hero">
+      <div class="rs-wrap rs-hero-grid">
+        <div class="rs-hero-text reveal-on-scroll">
+          <span class="about-eyebrow rv" style="--d:0">Book a table</span>
+          <h1 class="rv" style="--d:1">Pull up a chair. <em>We’ll save your spot.</em></h1>
+          <p class="rv" style="--d:2">Planning a relaxed lunch, an evening dinner, or a table for friends in Ado Ekiti? Reserve ahead and walk right in.</p>
+          <div class="rv" style="--d:3">
+            <a class="btn-roll rs-btn-gold" href="#book-table">
+              <span class="roll"><span class="roll-inner"><span>Reserve a table</span><span aria-hidden="true">Reserve a table</span></span></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="rs-hero-art" aria-hidden="true">
+          <div class="rs-orb o1">
+            <div class="rs-orb-in">
+              <img src="images/foodd.webp" alt="" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'">
+            </div>
+          </div>
+          <div class="rs-orb o2">
+            <div class="rs-orb-in">
+              <img src="images/foodd2.webp" alt="" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Reservation Form & Live Booking Summary (Cream) -->
+    <section class="rs-booking" id="book-table" aria-labelledby="booking-title">
+      <div class="rs-wrap">
+        <div class="rs-sec-head reveal-on-scroll">
+          <div>
+            <span class="about-eyebrow rv" style="--d:0">Table reservation</span>
+            <h2 class="rv" id="booking-title" style="--d:1">Tell us when you’re coming</h2>
+          </div>
+          <p class="rv" style="--d:2">Pick your party size, date, and preferred time below to generate your booking summary.</p>
+        </div>
+
+        <div class="rs-layout">
+          <!-- Left: Booking Form -->
+          <form class="rs-form" id="rs-form" novalidate>
+            <!-- Party Size Pills -->
+            <div class="rs-field">
+              <label class="rs-label" id="guests-label">Number of guests</label>
+              <div class="rs-pills" role="radiogroup" aria-labelledby="guests-label">
+                <button type="button" class="rs-pill" data-guest="1" aria-pressed="false">1 Guest</button>
+                <button type="button" class="rs-pill is-selected" data-guest="2" aria-pressed="true">2 Guests</button>
+                <button type="button" class="rs-pill" data-guest="4" aria-pressed="false">4 Guests</button>
+                <button type="button" class="rs-pill" data-guest="6" aria-pressed="false">6 Guests</button>
+                <button type="button" class="rs-pill" data-guest="8+" aria-pressed="false">8+ Group</button>
+              </div>
+              <input type="hidden" id="rs-guests" name="guests" value="2">
+            </div>
+
+            <!-- Date & Seating Area -->
+            <div class="rs-row">
+              <div class="rs-field">
+                <label class="rs-label" for="rs-date">Date</label>
+                <input class="rs-input" type="date" id="rs-date" name="date" required>
+                <span class="rs-err" id="err-date"></span>
+              </div>
+
+              <div class="rs-field">
+                <label class="rs-label" for="rs-area">Seating preference</label>
+                <select class="rs-input" id="rs-area" name="area">
+                  <option value="Main Dining Room">Main Dining Room</option>
+                  <option value="Quiet Corner Booth">Quiet Corner Booth</option>
+                  <option value="Outdoor / Terrace">Outdoor / Terrace</option>
+                  <option value="Family / Group Table">Family / Group Table</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Time Slot Pills -->
+            <div class="rs-field">
+              <label class="rs-label" id="time-label">Preferred time</label>
+              <div class="rs-time-grid" role="radiogroup" aria-labelledby="time-label">
+                <button type="button" class="rs-time" data-time="12:30 PM" aria-pressed="false">12:30 PM</button>
+                <button type="button" class="rs-time" data-time="2:00 PM" aria-pressed="false">2:00 PM</button>
+                <button type="button" class="rs-time" data-time="4:30 PM" aria-pressed="false">4:30 PM</button>
+                <button type="button" class="rs-time is-selected" data-time="6:30 PM" aria-pressed="true">6:30 PM</button>
+                <button type="button" class="rs-time" data-time="8:00 PM" aria-pressed="false">8:00 PM</button>
+                <button type="button" class="rs-time" data-time="9:00 PM" aria-pressed="false">9:00 PM</button>
+              </div>
+              <input type="hidden" id="rs-time" name="time" value="6:30 PM">
+            </div>
+
+            <!-- Guest Contact -->
+            <div class="rs-row">
+              <div class="rs-field">
+                <label class="rs-label" for="rs-name">Full name</label>
+                <input class="rs-input" type="text" id="rs-name" name="name" placeholder="e.g. Tunde Adeyemi" autocomplete="name" required>
+                <span class="rs-err" id="err-name"></span>
+              </div>
+
+              <div class="rs-field">
+                <label class="rs-label" for="rs-phone">Phone / WhatsApp number</label>
+                <input class="rs-input" type="tel" id="rs-phone" name="phone" placeholder="e.g. 0803 123 4567" autocomplete="tel" required>
+                <span class="rs-err" id="err-phone"></span>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="rs-field">
+              <label class="rs-label" for="rs-notes">Special requests <span class="rs-opt">(optional)</span></label>
+              <textarea class="rs-input rs-textarea" id="rs-notes" name="notes" rows="3" placeholder="Birthday celebration, baby high chair, or dishes you want ready when you arrive..."></textarea>
+            </div>
+
+            <button class="btn-roll rs-btn-dark rs-submit" type="submit">
+              <span class="roll"><span class="roll-inner"><span>Review booking summary</span><span aria-hidden="true">Review booking summary</span></span></span>
+            </button>
+          </form>
+
+          <!-- Right: Live Booking Summary & House Info -->
+          <aside class="rs-side" aria-label="Booking summary and restaurant details">
+            <!-- Live Booking Summary Card -->
+            <div class="rs-summary" id="rs-summary-card">
+              <div class="rs-sum-head">
+                <span class="rs-sum-badge" id="sum-status">Live preview</span>
+                <span class="rs-sum-ref" id="sum-ref">NB-TABLE</span>
+              </div>
+              <h3 class="rs-sum-title">Your Booking Summary</h3>
+
+              <dl class="rs-sum-list">
+                <div>
+                  <dt>Guest</dt>
+                  <dd id="sum-name">Not entered yet</dd>
+                </div>
+                <div>
+                  <dt>Party size</dt>
+                  <dd id="sum-guests">2 Guests</dd>
+                </div>
+                <div>
+                  <dt>Date</dt>
+                  <dd id="sum-date">Select a date</dd>
+                </div>
+                <div>
+                  <dt>Time</dt>
+                  <dd id="sum-time">6:30 PM</dd>
+                </div>
+                <div>
+                  <dt>Seating</dt>
+                  <dd id="sum-area">Main Dining Room</dd>
+                </div>
+                <div>
+                  <dt>Contact</dt>
+                  <dd id="sum-phone">—</dd>
+                </div>
+                <div class="rs-sum-note-row" id="sum-note-wrap" hidden>
+                  <dt>Note</dt>
+                  <dd id="sum-notes"></dd>
+                </div>
+              </dl>
+
+              <!-- Confirmed Actions (shown after form submission) -->
+              <div class="rs-sum-actions" id="sum-actions" hidden>
+                <p class="rs-sum-confirm-msg">Your summary is ready. Send it to our WhatsApp desk to lock in your table immediately.</p>
+                <a class="rs-wa-btn" id="sum-wa-link" href="#" target="_blank" rel="noopener">Confirm via WhatsApp</a>
+                <button class="rs-edit-btn" id="sum-edit-btn" type="button">Edit details</button>
+              </div>
+            </div>
+
+            <!-- Practical Restaurant Info Card -->
+            <div class="rs-info">
+              <h3>Good to know</h3>
+              <ul>
+                <li>
+                  <strong>Location</strong>
+                  <span>Opposite Ceci Supermarket, Adebayo Road, Ado Ekiti</span>
+                </li>
+                <li>
+                  <strong>Opening hours</strong>
+                  <span>Mon–Fri: 8 AM – 10 PM · Sat: 10 AM – 11 PM · Sun: 10 AM – 8 PM</span>
+                </li>
+                <li>
+                  <strong>Grace period</strong>
+                  <span>We hold reserved tables for up to 20 minutes past your booking time.</span>
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Dining Experiences (Dark Green) -->
+    <section class="rs-perks" aria-labelledby="perks-title">
+      <div class="rs-wrap">
+        <div class="rs-sec-head is-dark-head reveal-on-scroll">
+          <div>
+            <span class="about-eyebrow rv" style="--d:0">Dine-in experience</span>
+            <h2 class="rv" id="perks-title" style="--d:1">Made for easy gatherings</h2>
+          </div>
+          <p class="rv" style="--d:2">Whether it’s a quick solo plate or a full table of friends, everything comes out hot.</p>
+        </div>
+
+        <div class="rs-perk-grid">
+          <article class="rs-perk-card reveal-on-scroll">
+            <span class="rs-perk-num">01</span>
+            <h3>Freshly Pounded &amp; Stirred</h3>
+            <p>Your swallow and soup are prepared right around your arrival window so nothing sits waiting.</p>
+          </article>
+
+          <article class="rs-perk-card reveal-on-scroll">
+            <span class="rs-perk-num">02</span>
+            <h3>Group &amp; Family Tables</h3>
+            <p>Coming with 8 or more people? We arrange joined tables and shared protein platters ahead of time.</p>
+          </article>
+
+          <article class="rs-perk-card reveal-on-scroll">
+            <span class="rs-perk-num">03</span>
+            <h3>Pre-Order Your Dishes</h3>
+            <p>Short on lunch break time? Drop your meal picks in the special requests box and we’ll have them plated.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="sr-only" id="rs-live" role="status" aria-live="polite"></p>
+
+  <!-- Footer (same as the other pages) -->
+  <footer class="site-footer" id="contact">
+    <canvas class="ft-particles" aria-hidden="true"></canvas>
+    <div class="ft-inner">
+      <div class="ft-brand">
+        <a class="ft-logo" href="index.html" aria-label="NaijaBite home">
+          <svg class="ft-pot" viewBox="0 0 200 180" aria-hidden="true">
+            <g fill="none" stroke="#f4f8f2" stroke-width="5" stroke-linecap="round"><path d="M76 58c-11-12 11-20 0-34" /><path d="M100 52c-11-12 11-20 0-34" /><path d="M124 58c-11-12 11-20 0-34" /></g>
+            <circle cx="100" cy="68" r="7" fill="#f0a81c" /><ellipse cx="100" cy="84" rx="64" ry="10" fill="#f0a81c" />
+            <rect x="26" y="102" width="20" height="9" rx="4.5" fill="#f0a81c" /><rect x="154" y="102" width="20" height="9" rx="4.5" fill="#f0a81c" />
+            <path d="M40 92h120v20c0 34-27 56-60 56s-60-22-60-56z" fill="#d6281f" />
+            <path d="M40 118h120" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" /><path d="M52 138h96" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" />
+          </svg>
+          <span class="ft-word" aria-hidden="true">NaijaB<svg class="nav-fork" viewBox="0 0 20 56"><path d="M3.5 2v12a6.5 6.5 0 0 0 13 0V2M10 2v52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg>te</span>
+        </a>
+        <address class="ft-address">
+          <p>Opposite Ceci Supermarket, Adebayo Road, Ado Ekiti, Ekiti State</p>
+          <p class="ft-phones"><a href="tel:+2347061848291">+2347061848291</a><br><a href="tel:+2347053527547">+2347053527547</a></p>
+        </address>
+        <a class="ft-wa" href="https://wa.me/2347061848291" target="_blank" rel="noopener">Whatsapp</a>
+        <p class="ft-email"><a href="mailto:Naijabite@gmail.com">Naijabite@gmail.com</a></p>
+      </div>
+      <nav class="ft-col" aria-label="Quick links">
+        <h3>Quick links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="reservations.html">Reservations</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="menu.html">Order online</a></li>
+        </ul>
+      </nav>
+      <div class="ft-col">
+        <h3>Connect</h3>
+        <ul class="ft-social">
+          <li><a href="https://www.instagram.com/YOUR-HANDLE" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/YOUR-PAGE" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://x.com/YOUR-HANDLE" target="_blank" rel="noopener">X (formerly Twitter)</a></li>
+          <li><a href="https://www.tiktok.com/@YOUR-HANDLE" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+      <div class="ft-col ft-hours">
+        <h3>Opening hours</h3>
+        <ul>
+          <li><span>Monday – Friday</span>8 AM – 10 PM</li>
+          <li><span>Saturday</span>10 AM – 11 PM</li>
+          <li><span>Sunday</span>10 AM – 8 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>&copy; <span id="ft-year">2026</span> NaijaBite. All rights reserved.</span>
+      <span>Modern Nigerian &amp; Afro-Fusion Kitchen</span>
+    </div>
+  </footer>
+
+  <!-- Cart: floating button + slide-in panel -->
+  <button class="cart-fab" id="cart-toggle" type="button" aria-label="Open cart" aria-expanded="false"
+    aria-controls="cart-drawer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="20" r="1.4" />
+      <circle cx="18" cy="20" r="1.4" />
+      <path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6" />
+    </svg>
+    <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+  </button>
+
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" inert>
+    <header class="cart-head">
+      <h2 id="cart-title">Your cart</h2>
+      <button class="cart-close" id="cart-close" type="button" aria-label="Close cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </header>
+    <p class="cart-empty" id="cart-empty">Your cart is empty. Add a combo from the menu to get started.</p>
+    <ul class="cart-list" id="cart-list"></ul>
+    <footer class="cart-foot">
+      <div class="cart-total"><span>Subtotal</span><strong id="cart-subtotal">₦0</strong></div>
+      <button class="cart-checkout" id="cart-checkout" type="button" disabled>Checkout</button>
+    </footer>
+  </aside>
+
+  <script src="reservation.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
