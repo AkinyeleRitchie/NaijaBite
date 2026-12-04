@@ -2918,3 +2918,86 @@ textarea.ct-input { resize: vertical; min-height: 120px; line-height: 1.55; }
   .ct-status.is-open .ct-dot { animation: none; }
   .ct-channel, .ct-pill, .ct-hours li { transition: none; }
 }
+
+
+/* ==========================================================
+   CHECKOUT PANEL (inside the cart drawer)
+   Built by the checkout script in app.js, sends the order to WhatsApp.
+   ========================================================== */
+.co-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--nb-green-deep);
+}
+.co-panel[hidden], .co-panel [hidden] { display: none; }
+
+.co-head { padding: 20px 20px 16px; border-bottom: 1px solid rgba(244, 248, 242, .1); }
+.co-head h3 { margin: 12px 0 0; font-family: var(--font-display); font-weight: 800; font-optical-sizing: auto; font-size: 1.5rem; }
+.co-back {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--nb-gold);
+  font: 600 .92rem "Figtree", system-ui, sans-serif;
+  cursor: pointer;
+}
+.co-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.co-form { display: flex; flex-direction: column; gap: 18px; padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px)); }
+.co-sum { margin: 0; padding: 12px 16px; border-radius: 14px; background: rgba(240, 168, 28, .12); color: var(--nb-gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.co-field { display: flex; flex-direction: column; gap: 7px; }
+.co-field label, .co-label { font-weight: 600; font-size: .93rem; }
+.co-field label span { font-weight: 400; color: rgba(244, 248, 242, .6); }
+.co-field input, .co-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(244, 248, 242, .22);
+  background: rgba(244, 248, 242, .07);
+  color: var(--nb-chalk);
+  font: 500 1rem "Figtree", system-ui, sans-serif;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.co-field textarea { resize: vertical; line-height: 1.5; }
+.co-field input::placeholder, .co-field textarea::placeholder { color: rgba(244, 248, 242, .42); }
+.co-field input:focus, .co-field textarea:focus { outline: none; border-color: var(--nb-gold); box-shadow: 0 0 0 3px rgba(240, 168, 28, .25); }
+.co-field [aria-invalid="true"] { border-color: #ff7a70; }
+.co-err { min-height: 0; font-size: .84rem; font-weight: 600; color: #ff9a92; }
+.co-err:empty { display: none; }
+
+.co-pills { display: flex; gap: 10px; }
+.co-pill {
+  flex: 1;
+  padding: 11px 14px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(244, 248, 242, .25);
+  background: transparent;
+  color: var(--nb-chalk);
+  font: 600 .95rem "Figtree", system-ui, sans-serif;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.co-pill:hover { border-color: var(--nb-gold); }
+.co-pill.is-selected { background: var(--nb-gold); border-color: var(--nb-gold); color: var(--nb-green-deep); }
+
+.co-hint { margin: -4px 0 0; font-size: .85rem; line-height: 1.5; color: rgba(244, 248, 242, .68); }
+
+.co-back:focus-visible, .co-pill:focus-visible, .co-again:focus-visible, .co-panel .cart-checkout:focus-visible {
+  outline: 3px solid var(--nb-gold);
+  outline-offset: 3px;
+}
+
+/* Order sent */
+.co-done { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 48px 28px; text-align: center; }
+.co-done:focus { outline: none; }
+.co-done h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; }
+.co-done p { margin: 0; line-height: 1.65; color: rgba(244, 248, 242, .8); }
+.co-check { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--nb-gold); color: var(--nb-green-deep); }
+.co-again { color: var(--nb-gold); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; margin-bottom: 8px; }
+.co-done .cart-checkout { margin-top: 6px; }
