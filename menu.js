@@ -37,7 +37,7 @@
       id: 'soups',
       items: [
         { id: 'ewedu', name: 'Ewedu', price: 1000, unit: 'per bowl', emoji: '\uD83C\uDF72', desc: 'Silky jute-leaf soup, blended fresh.' },
-        { id: 'egusii', name: 'Egusi', price: 2500, unit: 'per bowl', emoji: '\uD83C\uDF72', popular: true, desc: 'Ground melon seed soup cooked with leafy greens.' },
+        { id: 'egusi', name: 'Egusi', price: 2500, unit: 'per bowl', emoji: '\uD83C\uDF72', popular: true, desc: 'Ground melon seed soup cooked with leafy greens.' },
         { id: 'gbegiri', name: 'Gbegiri', price: 1200, unit: 'per bowl', emoji: '\uD83C\uDF72', popular: true, desc: 'Smooth bean soup. Perfect with ewedu and amala.' },
         { id: 'efo-riro', name: 'Efo riro', price: 2000, unit: 'per bowl', emoji: '\uD83E\uDD6C', desc: 'Rich vegetable soup in a peppery stew base.' },
         { id: 'okra', name: 'Okra soup', price: 1800, unit: 'per bowl', emoji: '\uD83C\uDF72', desc: 'Thick, silky okra soup with a kick of pepper.' },
