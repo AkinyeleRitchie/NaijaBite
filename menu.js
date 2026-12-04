@@ -26,11 +26,11 @@
     {
       id: 'swallow',
       items: [
-        { id: 'amala', name: 'Amala', price: 1500, unit: 'per wrap', emoji: '\uD83E\uDD63', popular: true, desc: 'Smooth yam-flour amala, stirred hot and wrapped to order.' },
-        { id: 'pounded-yam', name: 'Pounded yam', price: 2000, unit: 'per wrap', emoji: '\uD83C\uDF60', popular: true, desc: 'Fresh yam, pounded soft and stretchy.' },
-        { id: 'fufu', name: 'Fufu', price: 1500, unit: 'per wrap', emoji: '\uD83E\uDD63', desc: 'Light, fluffy cassava fufu.' },
-        { id: 'eba', name: 'Eba', price: 1200, unit: 'per wrap', emoji: '\uD83E\uDD63', desc: 'Golden garri swallow, firm and hot.' },
-        { id: 'semo', name: 'Semo', price: 1500, unit: 'per wrap', emoji: '\uD83E\uDD63', desc: 'Smooth semolina swallow, served steaming.' }
+        { id: 'amala', name: 'Amala', price: 400, unit: 'per wrap', emoji: '\uD83E\uDD63', popular: true, desc: 'Smooth yam-flour amala, stirred hot and wrapped to order.' },
+        { id: 'pounded-yam', name: 'Pounded yam', price: 500, unit: 'per wrap', emoji: '\uD83C\uDF60', popular: true, desc: 'Fresh yam, pounded soft and stretchy.' },
+        { id: 'fufu', name: 'Fufu', price: 300, unit: 'per wrap', emoji: '\uD83E\uDD63', desc: 'Light, fluffy cassava fufu.' },
+        { id: 'eba', name: 'Eba', price: 350, unit: 'per wrap', emoji: '\uD83E\uDD63', desc: 'Golden garri swallow, firm and hot.' },
+        { id: 'semo', name: 'Semo', price: 400, unit: 'per wrap', emoji: '\uD83E\uDD63', desc: 'Smooth semolina swallow, served steaming.' }
       ]
     },
     {
