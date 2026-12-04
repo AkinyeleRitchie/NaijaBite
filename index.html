@@ -467,6 +467,99 @@
   </aside>
 
   <script src="app.js"></script>
+  <script>
+    /* Animated "Add to cart" for the best sellers. The original .mm-add buttons stay in the page (hidden),
+       so app.js keeps handling the cart exactly as before; each new button just clicks its twin. */
+    (function () {
+      'use strict';
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var HTML =
+        '<span class="ca-fill"></span>' +
+        '<span class="ca-knob"><svg class="ca-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path class="ca-plus" d="M12 5v14M5 12h14"/><path class="ca-check" d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>' +
+        '<span class="ca-label"><span class="ca-roll"><span>Add to cart</span><span aria-hidden="true">Added</span></span></span>';
+
+      function bumpFab() {
+        var fab = document.getElementById('cart-toggle');
+        if (!fab) return;
+        fab.classList.remove('is-bump');
+        void fab.offsetWidth;
+        fab.classList.add('is-bump');
+      }
+
+      function fly(btn, card) {
+        var fab = document.getElementById('cart-toggle');
+        var knob = btn.querySelector('.ca-knob');
+        var dot = document.createElement('div');
+        dot.className = 'ca-fly';
+        if (!fab || !knob || typeof dot.animate !== 'function') return;
+        var img = card.querySelector('.mm-img img');
+        if (img && img.complete && img.naturalWidth) dot.style.backgroundImage = 'url("' + img.currentSrc.replace(/"/g, '%22') + '")';
+        else dot.textContent = '\uD83C\uDF7D\uFE0F';
+        document.body.appendChild(dot);
+
+        var size = 46;
+        var a = knob.getBoundingClientRect(), b = fab.getBoundingClientRect();
+        var sx = a.left + a.width / 2 - size / 2, sy = a.top + a.height / 2 - size / 2;
+        var ex = b.left + b.width / 2 - size / 2, ey = b.top + b.height / 2 - size / 2;
+        var mx = sx + (ex - sx) * 0.5, my = Math.min(sy, ey) - 110;
+        var anim = dot.animate([
+          { transform: 'translate(' + sx + 'px,' + sy + 'px) scale(.5)', opacity: 0 },
+          { transform: 'translate(' + sx + 'px,' + (sy - 16) + 'px) scale(1.12)', opacity: 1, offset: 0.14 },
+          { transform: 'translate(' + mx + 'px,' + my + 'px) scale(1)', opacity: 1, offset: 0.55 },
+          { transform: 'translate(' + ex + 'px,' + ey + 'px) scale(.26)', opacity: 0.6 }
+        ], { duration: 820, easing: 'cubic-bezier(.45,.05,.4,1)' });
+        anim.onfinish = function () { dot.remove(); bumpFab(); };
+      }
+
+      function sparks(btn) {
+        var knob = btn.querySelector('.ca-knob');
+        if (!knob || typeof knob.animate !== 'function') return;
+        var r = knob.getBoundingClientRect();
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var colors = ['#f0a81c', '#d6281f', '#fdf3cf', '#ffbd3a'], count = 9;
+        for (var i = 0; i < count; i++) {
+          var s = document.createElement('i');
+          s.className = 'ca-spark';
+          s.style.background = colors[i % colors.length];
+          document.body.appendChild(s);
+          var ang = (Math.PI * 2 / count) * i + Math.random() * 0.5;
+          var dist = 34 + Math.random() * 28;
+          var an = s.animate([
+            { transform: 'translate(' + cx + 'px,' + cy + 'px) scale(1)', opacity: 1 },
+            { transform: 'translate(' + (cx + Math.cos(ang) * dist) + 'px,' + (cy + Math.sin(ang) * dist) + 'px) scale(0)', opacity: 0 }
+          ], { duration: 520 + Math.random() * 180, easing: 'cubic-bezier(.2,.8,.3,1)' });
+          an.onfinish = (function (n) { return function () { n.remove(); }; })(s);
+        }
+      }
+
+      document.querySelectorAll('.mm-card').forEach(function (card) {
+        var twin = card.querySelector('.mm-add');
+        var foot = twin && twin.parentNode;
+        if (!twin || !foot) return;
+        var name = (card.getAttribute('data-name') || 'dish');
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ca-btn';
+        btn.setAttribute('aria-label', 'Add ' + name + ' to cart');
+        btn.innerHTML = HTML;   /* fixed markup, no dish data inside */
+        btn.addEventListener('click', function () {
+          twin.click();   /* app.js adds the dish to the cart and saves it */
+          if (!reduce) { sparks(btn); fly(btn, card); }
+          btn.classList.add('is-added');
+          btn.classList.remove('is-pop');
+          void btn.offsetWidth;
+          btn.classList.add('is-pop');
+          clearTimeout(btn._t);
+          btn._t = setTimeout(function () { btn.classList.remove('is-added', 'is-pop'); }, 1700);
+        });
+        foot.classList.add('ca-on');
+        foot.appendChild(btn);
+      });
+    })();
+  </script>
+
 </body>
 
 </html>
