@@ -65,63 +65,37 @@
   overflow: hidden;
   background: #14503a;
   box-shadow: 0 24px 48px rgba(0, 0, 0, .35);
-  clip-path: circle(0% at 50% 50%);
-  animation: rs-iris 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.rs-circle.o1 {
-  left: 2%;
-  top: 10%;
-  width: 66%;
-  border: 6px solid rgba(253, 243, 207, .16);
-}
-
-.rs-circle.o2 {
-  right: 0;
-  bottom: 4%;
-  width: 46%;
   border: 6px solid var(--nb-green);
-  outline: 2px solid rgba(240, 168, 28, .45);
-  outline-offset: 4px;
-  animation-delay: 0.18s;
+  clip-path: circle(0% at 50% 50%);
+  animation: rs-iris .9s cubic-bezier(.22, 1, .36, 1) forwards, rs-float 7s ease-in-out infinite;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
 }
+/* Four overlapping circles; each ring is green so the overlaps read as clean cut-outs */
+.rs-circle.o1 { left: 0; top: 12%; width: 62%; z-index: 1; }
+.rs-circle.o2 { right: 2%; top: 0; width: 38%; z-index: 3; animation-delay: .15s, 0s; }
+.rs-circle.o3 { right: 0; bottom: 2%; width: 50%; z-index: 2; animation-delay: .3s, -2.5s; }
+.rs-circle.o4 { left: 10%; bottom: 0; width: 30%; z-index: 4; animation-delay: .45s, -4.5s; }
 
-.rs-circle:hover {
-  transform: translateY(-6px);
-}
+.rs-circle:hover { transform: translateY(-6px); z-index: 5; }
 
-.rs-circle img {
+.rs-circle svg, .rs-circle img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  filter: blur(8px);
-  transform: scale(1.12);
-  transition:
-    opacity 0.8s ease-out,
-    filter 0.8s ease-out,
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform .65s cubic-bezier(.22, 1, .36, 1);
 }
-
-.rs-circle img.is-loaded {
-  opacity: 1;
-  filter: blur(0);
-  transform: scale(1);
-}
-
-.rs-circle.o2 img.is-loaded {
-  transition-delay: 0.12s;
-}
-
-.rs-circle:hover img.is-loaded {
-  transform: scale(1.08);
-}
+.rs-circle:hover svg, .rs-circle:hover img { transform: scale(1.08); }
 
 @keyframes rs-iris {
   from { clip-path: circle(0% at 50% 50%); }
   to { clip-path: circle(75% at 50% 50%); }
+}
+@keyframes rs-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
 }
 
 /* ---------- Section Heading (shared) ---------- */
@@ -331,12 +305,17 @@
   gap: 22px;
 }
 .rs-perk-card {
-  background: rgba(253, 243, 207, .06);
+  position: relative;
+  background: #194634; /* solid, so stacked cards don't show through each other */
+  translate: var(--tx, 0px) 0; /* set by the scroll script in reservation.html */
+  rotate: var(--rot, 0deg);
   border: 1px solid rgba(253, 243, 207, .16);
   border-radius: 24px;
   padding: 28px 24px;
   transition: border-color .3s ease, transform .3s ease;
 }
+.rs-perk-card:nth-child(1), .rs-perk-card:nth-child(3) { z-index: 2; }
+.rs-perk-card:nth-child(2) { z-index: 1; }
 .rs-perk-card:hover { border-color: var(--nb-gold); transform: translateY(-4px); }
 .rs-perk-num {
   display: inline-block;
@@ -368,6 +347,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .rs-circle { clip-path: none; animation: none; transition: none; }
-  .rs-circle img { opacity: 1; filter: none; transform: none; transition: none; }
+  .rs-circle svg, .rs-circle img { transition: none; }
   .rs-perk-card { transition: none; }
 }
