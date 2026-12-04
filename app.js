@@ -346,8 +346,188 @@
     save();
   }
 
+  // Checkout calls this after the order has been sent, so the cart starts fresh.
+  document.addEventListener('cart:clear', function () {
+    cart = [];
+    save();
+    render();
+  });
+
   syncWithMenu();
   render();
+})();
+
+
+/* ---------- Checkout: sends the order to WhatsApp ----------
+   Listens for the 'cart:checkout' event the cart fires, shows a short details form inside the
+   cart drawer, then opens WhatsApp with the whole order written out. The panel is built here,
+   so every page that has the cart gets it with no HTML changes. */
+(function () {
+  var NUMBER = '2347061848291';            // WhatsApp number, digits only with country code
+  var SAVED = 'naijabite_customer';        // remembers name and phone for next time
+  var drawer = document.getElementById('cart-drawer');
+  var checkoutBtn = document.getElementById('cart-checkout');
+  if (!drawer || !checkoutBtn) return;
+
+  var panel = document.createElement('section');
+  panel.className = 'co-panel';
+  panel.id = 'co-panel';
+  panel.hidden = true;
+  panel.setAttribute('aria-labelledby', 'co-title');
+  panel.innerHTML =
+    '<header class="co-head">' +
+      '<button class="co-back" type="button" id="co-back">&larr; Back to cart</button>' +
+      '<h3 id="co-title">Your details</h3>' +
+    '</header>' +
+    '<form class="co-form" id="co-form" novalidate>' +
+      '<p class="co-sum" id="co-sum"></p>' +
+      '<div class="co-field"><label for="co-name">Your name</label>' +
+        '<input id="co-name" type="text" autocomplete="name" placeholder="e.g. Tola Adeyemi">' +
+        '<span class="co-err" id="err-co-name" role="alert"></span></div>' +
+      '<div class="co-field"><label for="co-phone">Phone <span>(optional)</span></label>' +
+        '<input id="co-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0706 184 8291">' +
+        '<span class="co-err" id="err-co-phone" role="alert"></span></div>' +
+      '<div class="co-field"><span class="co-label" id="co-type-label">How do you want it?</span>' +
+        '<div class="co-pills" role="group" aria-labelledby="co-type-label">' +
+          '<button class="co-pill is-selected" type="button" data-type="Pickup" aria-pressed="true">Pickup</button>' +
+          '<button class="co-pill" type="button" data-type="Delivery" aria-pressed="false">Delivery</button>' +
+        '</div></div>' +
+      '<div class="co-field" id="co-addr-wrap" hidden><label for="co-address">Delivery address</label>' +
+        '<textarea id="co-address" rows="3" autocomplete="street-address" placeholder="House number, street and area in Ado Ekiti"></textarea>' +
+        '<span class="co-err" id="err-co-address" role="alert"></span></div>' +
+      '<div class="co-field"><label for="co-note">Note <span>(optional)</span></label>' +
+        '<textarea id="co-note" rows="2" placeholder="Less pepper, extra spoon, anything we should know"></textarea></div>' +
+      '<p class="co-hint" id="co-hint">We confirm your total and pickup time on WhatsApp.</p>' +
+      '<button class="cart-checkout co-send" type="submit">Send order on WhatsApp</button>' +
+    '</form>' +
+    '<div class="co-done" id="co-done" hidden tabindex="-1">' +
+      '<div class="co-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+      '<h3>Order ready in WhatsApp</h3>' +
+      '<p>Tap <strong>Send</strong> in WhatsApp to place it. We will reply to confirm your total and when it will be ready.</p>' +
+      '<a class="co-again" id="co-again" href="#" target="_blank" rel="noopener">WhatsApp did not open? Tap here</a>' +
+      '<button class="cart-checkout" type="button" id="co-finish">Done</button>' +
+    '</div>';
+  drawer.appendChild(panel);
+
+  var form = panel.querySelector('#co-form');
+  var done = panel.querySelector('#co-done');
+  var nameIn = panel.querySelector('#co-name');
+  var phoneIn = panel.querySelector('#co-phone');
+  var addrIn = panel.querySelector('#co-address');
+  var addrWrap = panel.querySelector('#co-addr-wrap');
+  var noteIn = panel.querySelector('#co-note');
+  var hint = panel.querySelector('#co-hint');
+  var sum = panel.querySelector('#co-sum');
+  var again = panel.querySelector('#co-again');
+  var pills = Array.prototype.slice.call(panel.querySelectorAll('.co-pill'));
+  var order = { items: [], total: 0 };
+  var type = 'Pickup';
+
+  function money(n) { return '\u20A6' + Number(n).toLocaleString('en-NG'); }
+
+  // Remember the customer's name and phone on this device
+  try {
+    var saved = JSON.parse(localStorage.getItem(SAVED));
+    if (saved) { nameIn.value = saved.name || ''; phoneIn.value = saved.phone || ''; }
+  } catch (e) {}
+
+  function setType(t) {
+    type = t;
+    pills.forEach(function (p) {
+      var on = p.getAttribute('data-type') === t;
+      p.classList.toggle('is-selected', on);
+      p.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var delivery = t === 'Delivery';
+    addrWrap.hidden = !delivery;
+    hint.textContent = delivery
+      ? 'We confirm your total, delivery fee and time on WhatsApp.'
+      : 'We confirm your total and pickup time on WhatsApp.';
+  }
+  pills.forEach(function (p) {
+    p.addEventListener('click', function () { setType(p.getAttribute('data-type')); });
+  });
+
+  function setErr(input, msg) {
+    panel.querySelector('#err-' + input.id).textContent = msg;
+    if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  }
+  [nameIn, phoneIn, addrIn].forEach(function (inp) {
+    inp.addEventListener('input', function () { setErr(inp, ''); });
+  });
+
+  function validate() {
+    var bad = null;
+    var phone = phoneIn.value.trim();
+    setErr(nameIn, ''); setErr(phoneIn, ''); setErr(addrIn, '');
+    if (nameIn.value.trim().length < 2) { setErr(nameIn, 'Please enter your name.'); bad = bad || nameIn; }
+    if (phone && phone.replace(/\D/g, '').length < 10) { setErr(phoneIn, 'Enter a full phone number, or leave it blank.'); bad = bad || phoneIn; }
+    if (type === 'Delivery' && addrIn.value.trim().length < 8) { setErr(addrIn, 'Please enter your delivery address.'); bad = bad || addrIn; }
+    if (bad) { bad.focus(); return false; }
+    return true;
+  }
+
+  function buildMessage() {
+    var lines = ['Hello NaijaBite, I would like to place an order.', '', 'ORDER'];
+    order.items.forEach(function (i) {
+      lines.push(i.qty + ' x ' + i.name + ' - ' + money(i.qty * i.price));
+    });
+    lines.push('', 'Subtotal: ' + money(order.total), '', 'Type: ' + type, 'Name: ' + nameIn.value.trim());
+    if (phoneIn.value.trim()) lines.push('Phone: ' + phoneIn.value.trim());
+    if (type === 'Delivery') lines.push('Address: ' + addrIn.value.trim());
+    if (noteIn.value.trim()) lines.push('Note: ' + noteIn.value.trim());
+    return lines.join('\n');
+  }
+
+  function openPanel() {
+    form.hidden = false;
+    done.hidden = true;
+    panel.querySelector('#co-title').textContent = 'Your details';
+    var n = 0;
+    order.items.forEach(function (i) { n += i.qty; });
+    sum.textContent = n + (n === 1 ? ' item' : ' items') + ' \u00B7 ' + money(order.total);
+    panel.hidden = false;
+    nameIn.focus();
+  }
+  function closePanel(refocus) {
+    panel.hidden = true;
+    if (refocus) checkoutBtn.focus();
+  }
+
+  document.addEventListener('cart:checkout', function (e) {
+    var d = e.detail || {};
+    if (!d.items || !d.items.length) return;
+    // take a copy so later cart changes cannot alter the order being sent
+    order = { items: d.items.map(function (i) { return { name: i.name, price: i.price, qty: i.qty }; }), total: d.total };
+    openPanel();
+  });
+
+  panel.querySelector('#co-back').addEventListener('click', function () { closePanel(true); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+    var url = 'https://wa.me/' + NUMBER + '?text=' + encodeURIComponent(buildMessage());
+    window.open(url, '_blank', 'noopener');
+    again.href = url;
+    try { localStorage.setItem(SAVED, JSON.stringify({ name: nameIn.value.trim(), phone: phoneIn.value.trim() })); } catch (err) {}
+    document.dispatchEvent(new CustomEvent('cart:clear'));
+    noteIn.value = '';
+    form.hidden = true;
+    done.hidden = false;
+    panel.querySelector('#co-title').textContent = 'Thank you';
+    done.focus();
+  });
+
+  panel.querySelector('#co-finish').addEventListener('click', function () {
+    closePanel(false);
+    document.getElementById('cart-close').click();
+  });
+
+  // Closing the drawer (X, overlay or Escape) also resets the panel
+  new MutationObserver(function () {
+    if (!drawer.classList.contains('is-open')) closePanel(false);
+  }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
 })();
 
 
