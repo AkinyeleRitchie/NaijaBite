@@ -14,6 +14,16 @@
 
   var MENU = [
     {
+      id: 'rice',
+      items: [
+        { id: 'jollof-rice', name: 'Jollof rice', price: 2000, unit: 'per plate', emoji: '\uD83C\uDF5B', popular: true, desc: 'Smoky party-style jollof, cooked slow in a rich pepper base.' },
+        { id: 'fried-rice', name: 'Fried rice', price: 2200, unit: 'per plate', emoji: '\uD83C\uDF5A', desc: 'Rice tossed with mixed vegetables, liver and spices.' },
+        { id: 'white-rice', name: 'White rice', price: 1500, unit: 'per plate', emoji: '\uD83C\uDF5A', desc: 'Fluffy steamed rice, perfect with stew or soup.' },
+        { id: 'ofada-rice', name: 'Ofada rice', price: 2500, unit: 'per plate', emoji: '\uD83C\uDF5B', desc: 'Local ofada rice served with spicy ofada sauce.' },
+        { id: 'chinese-rice', name: 'Chinese rice', price: 2500, unit: 'per plate', emoji: '\uD83E\uDD62', desc: 'Wok-style rice with vegetables, egg and soy seasoning.' }
+      ]
+    },
+    {
       id: 'swallow',
       items: [
         { id: 'amala', name: 'Amala', price: 1500, unit: 'per wrap', emoji: '\uD83E\uDD63', popular: true, desc: 'Smooth yam-flour amala, stirred hot and wrapped to order.' },
@@ -69,10 +79,10 @@
         { id: 'meat-pie', name: 'Meat pie', price: 1000, unit: 'each', tag: 'Pastry', emoji: '\uD83E\uDD67', popular: true, desc: 'Flaky pastry packed with spiced minced meat.' },
         { id: 'sausage-roll', name: 'Sausage roll', price: 800, unit: 'each', tag: 'Pastry', emoji: '\uD83E\uDD50', desc: 'Buttery pastry wrapped around a juicy sausage.' },
         { id: 'egg-roll', name: 'Egg roll', price: 800, unit: 'each', tag: 'Pastry', emoji: '\uD83E\uDD50', desc: 'Soft dough around a whole boiled egg.' },
-        { id: 'doughnut', name: 'Doughnut', price: 500, unit: 'each', tag: 'Pastry', emoji: '\uD83C\uDF69', desc: 'Light, sugary and freshly fried.' },
+        { id: 'doughnut', name: 'Doughnut', price: 900, unit: 'each', tag: 'Pastry', emoji: '\uD83C\uDF69', desc: 'Light, sugary and freshly fried.' },
         { id: 'puff-puff', name: 'Puff-puff', price: 500, unit: 'per bag', tag: 'Snack', emoji: '\uD83E\uDDC6', desc: 'Golden, pillowy dough balls.' },
-        { id: 'chin-chin', name: 'Chin chin', price: 700, unit: 'per pack', tag: 'Snack', emoji: '\uD83C\uDF6A', desc: 'Crunchy, lightly sweet and moreish.' },
-        { id: 'cake-slice', name: 'Cake slice', price: 1800, unit: 'per slice', tag: 'Cake', emoji: '\uD83C\uDF70', desc: 'Soft, moist cake cut fresh.' }
+        { id: 'chin-chin', name: 'Chin chin', price: 850, unit: 'per pack', tag: 'Snack', emoji: '\uD83C\uDF6A', desc: 'Crunchy, lightly sweet and moreish.' },
+        { id: 'cake-slize', name: 'Cake slice', price: 2500, unit: 'per slice', tag: 'Cake', emoji: '\uD83C\uDF70', desc: 'Soft, moist cake cut fresh.' }
       ]
     }
   ];
