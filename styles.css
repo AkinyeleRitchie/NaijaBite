@@ -1162,3 +1162,86 @@ body.cart-open { overflow: hidden; }
   .is-visible .rs-photo { animation: none; }
   .rs-drift, .rs-b .rs-drift { transform: none; transition: none; }
 }
+
+/* ---------- Animated add to cart button (landing page best sellers) ----------
+   Rest: gold pill with a round knob. Hover: cream fill sweeps across while the knob glides right.
+   Click: knob becomes a check, label flips to "Added", sparks burst and the dish flies into the cart. */
+.mm-foot.ca-on .mm-add { display: none; } /* the original button stays in the page (app.js uses it) but is hidden */
+.ca-btn {
+  --ca-bg: #f0a81c; --ca-ink: #0a3b2a; --ca-fill: #fdf3cf;
+  --ca-knob: #0a3b2a; --ca-knob-ink: #f0a81c;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: block;
+  width: 168px;
+  height: 46px;
+  padding: 0;
+  border: 2px solid var(--ca-bg);
+  border-radius: 99px;
+  background: var(--ca-bg);
+  color: var(--ca-ink);
+  font: 600 .95rem "Figtree", system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .35s ease, transform .2s ease;
+}
+.ca-btn:active { transform: scale(.96); }
+.ca-fill {
+  position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;
+  background: var(--ca-fill);
+  transform: translateX(-101%);
+  transition: transform .5s cubic-bezier(.7, 0, .2, 1);
+}
+.ca-knob {
+  position: absolute; top: 4px; left: 4px;
+  display: grid; place-items: center;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--ca-knob);
+  color: var(--ca-knob-ink);
+  transition: left .5s cubic-bezier(.7, 0, .2, 1);
+}
+.ca-ico { width: 18px; height: 18px; overflow: visible; }
+.ca-ico path { transform-box: fill-box; transform-origin: center; }
+.ca-plus { transition: transform .4s cubic-bezier(.2, 1.4, .4, 1), opacity .2s ease; }
+.ca-check { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .4s ease .12s, opacity .01s linear .1s; }
+.ca-label { display: block; height: 42px; padding: 0 16px 0 48px; overflow: hidden; line-height: 42px; transition: padding .5s cubic-bezier(.7, 0, .2, 1); }
+.ca-roll { display: flex; flex-direction: column; transition: transform .45s cubic-bezier(.7, 0, .2, 1); }
+.ca-roll > span { display: block; height: 42px; }
+
+.ca-btn:focus-visible { outline: 3px solid var(--nb-chalk); outline-offset: 3px; }
+.ca-btn:focus-visible .ca-fill, .ca-btn.is-added .ca-fill { transform: none; }
+.ca-btn:focus-visible .ca-knob, .ca-btn.is-added .ca-knob { left: calc(100% - 38px); }
+.ca-btn:focus-visible .ca-label, .ca-btn.is-added .ca-label { padding: 0 48px 0 16px; }
+@media (hover: hover) {
+  .ca-btn:hover .ca-fill { transform: none; }
+  .ca-btn:hover .ca-knob { left: calc(100% - 38px); }
+  .ca-btn:hover .ca-label { padding: 0 48px 0 16px; }
+  .ca-btn:hover .ca-plus { transform: rotate(90deg); }
+}
+.ca-btn.is-added .ca-plus { opacity: 0; transform: rotate(90deg) scale(.3); }
+.ca-btn.is-added .ca-check { opacity: 1; stroke-dashoffset: 0; }
+.ca-btn.is-added .ca-roll { transform: translateY(-42px); }
+.ca-btn.is-pop .ca-knob { animation: ca-pop .5s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes ca-pop { 40% { transform: scale(1.3); } }
+
+/* Flying dish + sparks (added to the page by the script in index.html) */
+.ca-fly {
+  position: fixed; left: 0; top: 0; z-index: 260;
+  display: grid; place-items: center;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--nb-gold) center / cover no-repeat;
+  box-shadow: 0 0 0 3px var(--nb-gold), 0 12px 26px rgba(0, 0, 0, .4);
+  font-size: 1.4rem;
+  pointer-events: none;
+}
+.ca-spark { position: fixed; left: 0; top: 0; z-index: 260; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-btn, .ca-fill, .ca-knob, .ca-label, .ca-roll, .ca-plus, .ca-check { transition-duration: .01s; transition-delay: 0s; }
+  .ca-btn.is-pop .ca-knob { animation: none; }
+}
