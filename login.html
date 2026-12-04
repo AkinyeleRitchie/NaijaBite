@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | NaijaBite - Modern Nigerian &amp; Afro-Fusion Kitchen</title>
+
+  <link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+  <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Figtree:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+
+<body class="auth-page">
+
+  <header class="site-nav auth-nav" id="top">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="nav-brand" href="index.html" aria-label="NaijaBite home">
+        <svg class="nav-pot" viewBox="0 0 200 180" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+            <path d="M76 58c-11-12 11-20 0-34" />
+            <path d="M100 52c-11-12 11-20 0-34" />
+            <path d="M124 58c-11-12 11-20 0-34" />
+          </g>
+          <circle cx="100" cy="68" r="7" fill="#f0a81c" />
+          <ellipse cx="100" cy="84" rx="64" ry="10" fill="#f0a81c" />
+          <rect x="26" y="102" width="20" height="9" rx="4.5" fill="#f0a81c" />
+          <rect x="154" y="102" width="20" height="9" rx="4.5" fill="#f0a81c" />
+          <path d="M40 92h120v20c0 34-27 56-60 56s-60-22-60-56z" fill="#d6281f" />
+          <path d="M40 118h120" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" />
+          <path d="M52 138h96" stroke="#f0a81c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" />
+        </svg>
+        <span aria-hidden="true">NaijaB<svg class="nav-fork" viewBox="0 0 20 56">
+            <path d="M3.5 2v12a6.5 6.5 0 0 0 13 0V2M10 2v52" fill="none" stroke="currentColor" stroke-width="3.2"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>te</span>
+      </a>
+      <a class="auth-nav-home" href="index.html">← Back to home</a>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-backdrop" aria-hidden="true">
+      <span class="glow glow-one"></span>
+      <span class="glow glow-two"></span>
+      <span class="auth-orbit"></span>
+    </div>
+
+    <section class="auth-shell" aria-labelledby="auth-title">
+      <div class="auth-aside">
+        <span class="eyebrow">WELCOME BACK</span>
+        <p class="aside-script">A seat is always waiting.</p>
+        <h2>Good food.<br>Good people.<br>Good to see you.</h2>
+        <p>Sign in to track your orders, save your favourite swallow combos, and book your table.</p>
+      </div>
+
+      <div class="auth-card">
+        <span class="eyebrow">YOUR TABLE IS READY</span>
+        <h1 id="auth-title">Welcome back</h1>
+        <p class="auth-subtitle">Enter your details to sign in to your account.</p>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <label for="login-email">Email address</label>
+          <input id="login-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+          <div class="label-row">
+            <label for="login-password">Password</label>
+            <a href="#" class="quiet-link" id="forgot-link">Forgot password?</a>
+          </div>
+          <div class="password-wrap">
+            <input id="login-password" name="password" type="password" placeholder="Enter your password"
+              autocomplete="current-password" required minlength="8">
+            <button type="button" class="toggle-password" aria-label="Show password"
+              data-target="login-password">Show</button>
+          </div>
+
+          <button class="auth-submit" type="submit">
+            Login <span aria-hidden="true">→</span>
+          </button>
+          <p class="form-feedback" id="login-feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="auth-switch">New to NaijaBite? <a href="register.html">Create an account</a></p>
+        <p class="auth-legal">By continuing, you agree to our terms and privacy policy.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+
+</html>
