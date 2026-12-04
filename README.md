@@ -156,7 +156,6 @@ The project is front-end only for now. Possible future work:
 - [ ] Real checkout and order handling behind the cart's `cart:checkout` event
 - [ ] Reservation storage and confirmation emails (bookings currently go via WhatsApp)
 - [ ] Working password reset
-- [ ] Dedicated contact page
 - [ ] Meta descriptions and social-sharing (Open Graph) tags
 
 ## Contributing
