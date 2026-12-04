@@ -153,20 +153,6 @@ body.auth-page {
   justify-content: center;
 }
 
-.auth-aside::after {
-  content: "";
-  position: absolute;
-  width: 330px;
-  height: 330px;
-  border: 2px dotted rgba(240, 168, 28, 0.38);
-  border-radius: 50%;
-  right: -165px;
-  bottom: -115px;
-  box-shadow:
-    0 0 0 34px rgba(240, 168, 28, 0.05),
-    0 0 0 72px rgba(253, 243, 207, 0.03);
-}
-
 .eyebrow {
   display: block;
   color: var(--auth-gold-ink);
